@@ -1,0 +1,23 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: SOMA E MÉDIA
+    Faça um programa que leia 5 números e informe a soma e média dos números.
+    */
+
+    //ENTRADA
+    
+    //PROCESSAMENTO
+    let soma = 0;
+    for (let i = 1; i <= 5; i++) {
+        let num = parseFloat(prompt(`Informe um número qualquer: `));
+        while (isNaN(num)) {
+            alert(`INFORME UM NÚMERO VÁLIDO!`);
+            num = parseFloat(prompt(`Informe um número qualquer válido: `));
+        }
+        soma += num;
+    }
+
+    //SAÍDA
+    alert(`A soma dos números informados é ${soma}, enquanto a média é ${(soma/5).toFixed(2)}.`);
+</script>

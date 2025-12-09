@@ -1,0 +1,27 @@
+<script>
+    //PROBLEMA
+    /*
+    Considere que uma pessoa está investindo, no início de cada mês, uma quantia de R$ 100,00. O rendimento ao final do mês é de 1,8% (0.018).
+    Calcule qual será o total que a pessoa terá investido ao final de 24 meses, ao final de 48 meses e ao final de 96 meses.
+    Apresente os valores para cada um dos períodos.
+    Apresente também qual foi o rendimento que a pessoa obteve em cada um dos períodos (ou seja, o que conseguiu obter além da quantia investida).
+    */
+
+    //ENTRADA
+    let investimento = 0;
+    const taxa = 1.018;
+    let registroInvestimento = [];
+    let rendimento = [];
+    //PROCESSAMENTO
+    for (let i = 1; i <= 96; i++) {
+        investimento += 100;
+        investimento *= taxa;
+        if (i == 24 || i == 48 || i == 96) {
+            registroInvestimento.push(investimento.toFixed(2));
+            rendimento.push((investimento - (100 * i)).toFixed(2));
+        }
+    }
+    //SAÍDA
+    alert(`O total investido foi:\n 24 meses: R$ ${registroInvestimento[0]}\n 48 meses: R$ ${registroInvestimento[1]}\n 96 meses: R$ ${registroInvestimento[2]}.`);
+    alert(`O rendimento que ele obteve nos respectivos períodos foi:\n 24 meses: R$ ${rendimento[0]}\n 48 meses: R$ ${rendimento[1]}\n 96 meses: R$ ${rendimento[2]}.`);
+</script>

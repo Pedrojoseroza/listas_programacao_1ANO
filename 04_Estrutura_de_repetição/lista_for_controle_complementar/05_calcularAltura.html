@@ -1,0 +1,32 @@
+<script>
+    //PROBLEMA
+    /*
+    Desenvolva um programa que pergunte ao usuário a quantidade de pessoas que terão sua medida informada.
+    Após, calcule e apresente os seguintes dados:
+    - Menor altura 
+    - Maior altura
+    */
+
+    //ENTRADA
+    let numeroPessoas = parseInt(prompt("Informe a quantidade de pessoas que terão sua altura medida:"));
+    while (isNaN(numeroPessoas) || numeroPessoas <= 0) {
+        alert("Valor inválido. Por favor, informe um número inteiro positivo.");
+        numeroPessoas = parseInt(prompt("Informe a quantidade de pessoas que terão sua altura medida):"));
+    }
+    //PROCESSAMENTO
+    let listaAlturas =[];
+    for (let i = 1; i <= numeroPessoas; i++) {
+        let altura = parseFloat(prompt(`Informe a altura da ${i}ª pessoa (em metros):`));
+        while (isNaN(altura) || altura <= 0) {
+            alert("Valor inválido. Por favor, informe uma altura válida em metros.");
+            altura = parseFloat(prompt(`Informe a altura da ${i}ª pessoa (em metros):`));
+        }
+        listaAlturas.push(altura);
+    }
+    listaAlturas.sort(function(a, b){return a-b});
+    let menorAltura = listaAlturas[0];
+    let maiorAltura = listaAlturas[listaAlturas.length - 1];
+    //SAÍDA
+    alert(`A menor altura informada foi: ${menorAltura} metros.\nA maior altura informada foi: ${maiorAltura} metros.`);
+
+</script>

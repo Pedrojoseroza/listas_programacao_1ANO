@@ -1,0 +1,32 @@
+<script>
+    /*
+    Média de Temperaturas
+Considere o seguinte Array de temperaturas: temperaturas = [25.5, 27.0, 24.8, 28.1, 29.3, 26.5, 25.9];
+Peça para o usuário inserir a temperatura do dia anterior (ontem) e também a temperatura de dois dias atrás (anteontem).
+Ou seja, são duas entradas fornecidas pelos usuários (dois prompts).
+Calcule a média de temperaturas que estão no Array e apresente para o usuário qual foi a média calculada.
+    */
+    //ENTRADA
+    const temperaturas = [25.5, 27.0, 24.8, 28.1, 29.3, 26.5, 25.9];
+    let tempOntem = parseFloat(prompt(`Informe a temperatura em graus Celsius de ontem: `));
+    
+    while (isNaN(tempOntem) || tempOntem < -273.15) {
+        alert(`INFORME UMA TEMPERATURA VÁLIDA!!`);
+        tempOntem = parseFloat(prompt(`Informe a temperatura em graus Celsius de ontem: `));
+    }
+    let tempAnteOntem = parseFloat(prompt(`Informe a temperatura em graus Celsius de anteontem: `));
+    
+    while (isNaN(tempAnteOntem) || tempAnteOntem < -273.15) {
+        alert(`INFORME UMA TEMPERATURA VÁLIDA!!`);
+        tempAnteOntem = parseFloat(prompt(`Informe a temperatura em graus Celsius de anteontem: `));
+    }
+    temperaturas.push(tempOntem, tempAnteOntem);
+    //PROCESSAMENTO
+    let mediaTemp = 0; 
+    for (const temp of temperaturas) {
+        mediaTemp += temp;
+    }
+    mediaTemp /= temperaturas.length;
+    //SAÍDA
+alert(`A média das temperaturas no array é de ${mediaTemp.toFixed(3)}ºC.`);
+</script>

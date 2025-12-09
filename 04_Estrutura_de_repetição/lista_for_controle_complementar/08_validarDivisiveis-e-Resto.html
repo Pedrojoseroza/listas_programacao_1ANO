@@ -1,0 +1,16 @@
+<script>
+    //PROBLEMA
+    /*
+    Desenvolva um programa que gere números entre 1000 e 1999, demonstrando os números que, divididos por 11, dão resto 5.
+    */
+    //ENTRADA
+    let numerosEspeciais = [];
+    //PROCESSAMENTO
+    for (let i = 1000; i <= 1999; i++) {
+       if (i % 11 == 5) {
+            numerosEspeciais.push(i);
+       } 
+    }
+    //SAÍDA
+    alert(`Os números que divididos  por 11, dão resto 5 são: ${numerosEspeciais.join(", ")}.`);
+</script>

@@ -1,0 +1,24 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: ANO BISSEXTO
+    Recebe um ano e informa se ele é bissexto ou não.
+    */
+
+    //ENTRADA
+    const ano = Number(prompt(`Informe um ano qualquer.`));
+    //PROCESSAMENTO
+    // O ano só é bissexto se for divisível por 4, mas se for divisivel por 100, deve ser também divisível por 400, senão, não é bissexto. 
+    let mensagem = ``;
+    if (ano % 4 == 0) {
+        if (ano % 100 == 0 && ano % 400 !== 0) {
+            mensagem = `O ano não é bissexto.`;
+        } else {
+            mensagem = `O ano é bissexto.`;
+        }
+    } else {
+        mensagem = `O ano não é bissexto.`;
+    }
+    //SAÍDA
+    alert(mensagem);
+</script>

@@ -1,0 +1,23 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: PROCURAR LETRA
+    Peça para o usuário digitar UMA palavra.
+    Peça para o usuário digitar a letra que deseja encontrar na palavra que acabou de digitar.
+
+    Apresente para o usuário se a LETRA que ele quer procurar existe ou não na palavra digitada e qual a primeira posição da LETRA na PALAVRA.
+    */
+    //ENTRADA
+    const palavra = prompt(`Informe uma palavra qualquer: `).trim().toLowerCase();
+    const letraBuscada = prompt(`Infomre uma letra que deseja encontrar na palavra que acabaste de digitar: `).trim().toLowerCase();
+    //PROCESSAMENTO
+    const posicaoTexto = palavra.search(letraBuscada);
+    console.log(posicaoTexto); // PARA VER O QUE RETORNA
+    //SAÍDA
+    if (posicaoTexto >= 0) {
+        alert(`A letra ${letraBuscada} existe na palavra ${palavra}, e aparece pela primeira vez na posição ${posicaoTexto + 1} da palavra.`);
+        // PROFESSOR, CONSIDEREI A POSIÇÃO DA LETRA MAIS 1 EM RELAÇÃO AO INFORMADO PELO PROGRAMA NATURALMENTE, POIS SERIA DE DIFÍCIL COMPREENSÃO PARA O USUÁRIO UMA LETRA NA POSIÇÃO 0f
+    } else {
+        alert(`Você devia procurar um médico de memória, pois essa letra digitada não existe na palavra que acabaste de digitar.`);
+    }
+</script>

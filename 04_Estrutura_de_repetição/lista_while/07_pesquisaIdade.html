@@ -1,0 +1,87 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: PESQUISA DE IDADE
+    Foi feita uma pesquisa entre os habitantes de uma região. Foram coletados os dados de idade, sexo (M/F) e salário. Faça um programa que calcule e mostre:
+
+    a) A média dos salários do grupo;
+    b) A maior e a menor idade do grupo;
+    c) A quantidade de mulheres na região;
+    d) A idade e o sexo da pessoa que possui o menor salário;
+
+    Finalize a entrada de dados ao ser digitada uma idade negativa.
+    */
+
+    //ENTRADA
+    let listaFuncionarios = [];
+    let media = 0;
+    //PROCESSAMENTO
+    let funcionario = {
+            idade: 0,
+            sexo: "N", // Inicialmente o sexo deve ser neutro;
+            salario: 0
+        }
+    do {
+        funcionario = {
+            idade: 0,
+            sexo: "N", // Inicialmente o sexo deve ser neutro;
+            salario: 0
+        }
+        funcionario.idade = parseInt(prompt(`Informe a sua idade: `));
+        while (isNaN(Number(funcionario.idade))) {
+            alert(`INFORME UMA IDADE VÁLIDA!`);
+            funcionario.idade = parseInt(prompt(`Informe a sua idade: `));
+        }
+        if (funcionario.idade < 0) {
+            break;
+        }
+        funcionario.sexo = prompt(`Informe seu sexo:\n(M-Masculino ou F-Feminino)`).trim().toUpperCase();
+        while (funcionario.sexo != "M" && funcionario.sexo != "F") {
+            alert(`INFORME UM SEXO VÁLIDO!`);
+            funcionario.sexo = prompt(`Informe seu sexo:\n(M-Masculino ou F-Feminino)`).trim().toUpperCase();
+        }
+        funcionario.salario = parseFloat(prompt(`Informe seu salário: `));
+        while (isNaN(funcionario.salario) || funcionario.salario <= 0) {
+            alert(`INFORME UM SALÁRIO VÁLIDO!`);
+            funcionario.salario = parseFloat(prompt(`Informe seu sálario: `));
+        }
+        listaFuncionarios.push(funcionario);
+    } while (funcionario.idade > 0);
+    console.log(listaFuncionarios);
+    let indice = 0; // Contador, era bom se pudesse usar for : (
+    let maiorIdade = 0;
+    let menorIdade = Infinity;
+    let quantiMulheres = 0;
+    let menorSalario = Infinity;
+    let sexoDoMenorSalario;
+    let idadeDoMenorSalario; 
+    while (indice < listaFuncionarios.length) {
+        let funcionarioAtual = listaFuncionarios[indice];
+        media += funcionarioAtual.salario;
+        if (funcionarioAtual.idade > maiorIdade) {
+            maiorIdade = funcionarioAtual.idade;
+        } // CAPTURA A MAIOR IDADE
+        if (funcionarioAtual.idade < menorIdade) {
+            menorIdade = funcionarioAtual.idade;
+        } // CAPTURA A MENOR IDADE
+        if (funcionarioAtual.sexo == "F") {
+            quantiMulheres++;
+        } // CONTA A QUANTIDADE DE MULHERES
+        if (funcionarioAtual.salario < menorSalario) {
+            menorSalario = funcionarioAtual.salario;
+            sexoDoMenorSalario = funcionarioAtual.sexo;
+            idadeDoMenorSalario = funcionarioAtual.idade;
+        } // Captura a menor idade;
+        indice++;
+    }
+    media /= listaFuncionarios.length;
+    //SAÍDA
+    let mensagem = `A média dos salários é: ${media}<br>A maior idade dos funcionários é: ${maiorIdade} anos, enquanto a menor idade dos funcionários é: ${menorIdade} anos<br>A quantidade de funcionárias no grupo é: ${quantiMulheres}<br>Por fim o sexo da pessoa com menor salário é: `;
+    if (sexoDoMenorSalario == "F") {
+        mensagem += "feminino";
+    } else {
+        mensagem += "masculino";
+    }
+    mensagem += ` e a idade desta pessoa com menor salário é de: ${idadeDoMenorSalario} anos.`;
+    document.write(mensagem);
+</script>

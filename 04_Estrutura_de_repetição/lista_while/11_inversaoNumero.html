@@ -1,0 +1,26 @@
+<script>
+    //Problema: Inversão de Número
+    /*
+    Escreva um programa que peça ao usuário um número e inverta sua ordem usando uma estrutura de repetição while.
+    Exemplo:
+    Entrada: 12345
+    Saída: 54321
+    */
+
+    //ENTRADA
+    let num = prompt(`Informe um número inteiro para ser revertido: `).trim();
+    while (isNaN(parseInt(num))) {
+        alert(`Informe um número válido!!!`);
+        num = prompt(`Informe um número inteiro válido para ser revertido: `);
+    }
+    //PROCESSAMENTO
+    let numQuebrado = num.split("");
+    let numRevertido = []
+    let indice = 1;
+    while (indice <= numQuebrado.length) {
+        numRevertido.push(numQuebrado[numQuebrado.length - indice]);
+        indice++;
+    }
+    //SAÍDA
+    alert(`O número invertido é: ${numRevertido.join("")}.`);
+</script>

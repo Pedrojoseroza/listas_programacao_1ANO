@@ -1,0 +1,25 @@
+<script>
+    //PROBLEMA
+    /*
+    Considere que, após o censo do IBGE, feito em uma rua da cidade, os seguintes dados foram coletados:
+    let salarios = [1200, 2500, 3000, 9000, 850, 4000, 1500, 2300, 3800, 1600];
+    let numeroDeFilhos = [1, 2, 2, 1, 3, 2, 3, 3, 0, 4];
+    Agora, deseja-se saber os seguintes dados sobre os moradores da rua:
+    - Média de salário das famílias ali residentes
+    - Média do número de filhos
+    - Maior salário
+    - Percentual de famílias com salário até R$ 3.000,00
+    */
+   
+   //ENTRADA
+    let salarios = [1200, 2500, 3000, 9000, 850, 4000, 1500, 2300, 3800, 1600];
+    let numeroDeFilhos = [1, 2, 2, 1, 3, 2, 3, 3, 0, 4];
+    //PROCESSAMENTO
+    salarios = salarios.sort((a, b) => a - b);
+    const mediaSalarios = ( salarios.reduce((soma, salario) => {return soma + salario}, 0) / salarios.length).toFixed(2);
+    const mediaFilhos = (numeroDeFilhos.reduce((soma, quantFilho) => {return soma + quantFilho}, 0) / numeroDeFilhos.length).toFixed(2);
+    const percentualAte3000 = (salarios.filter(e => e <= 3000).length / salarios.length * 100).toFixed(2)
+    //SAÍDA
+    alert(`A média de salários das famílias ali residentes é de: R$ ${mediaSalarios}, já o maior salário é: R$ ${salarios[salarios.length - 1]}, e o percentual de salários até R$ 3.000,00 é de ${percentualAte3000} %. A média do número de filhos é de ${mediaFilhos}.`);
+
+</script>

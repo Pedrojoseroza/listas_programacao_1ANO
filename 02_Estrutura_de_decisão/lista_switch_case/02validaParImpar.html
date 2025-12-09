@@ -1,0 +1,26 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: VERIFICAR NÚMERO PAR OU ÍMPAR
+    Faça um script que peça um número inteiro e determine se ele é par ou ímpar.
+    */
+
+    //ENTRADA
+    const numero = parseFloat(prompt(`Informe um número inteiro qualquer:  `));
+    //PROCESSAMENTO
+    const ePar = numero % 2;
+    switch (ePar) {
+        case 0:
+            alert(`É par o número informado!`)
+            break;
+        case 1:
+            alert(`É ímpar o número informado!`);
+        break;
+            default:  
+            alert(`Informe um número válido!`);
+        break;
+    }
+
+    //SAÍDA
+
+</script>

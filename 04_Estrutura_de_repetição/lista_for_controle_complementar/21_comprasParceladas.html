@@ -1,0 +1,41 @@
+<script>
+    //PROBLEMA
+    /*
+    Considere que uma loja utiliza o identificador V para transações à vista e P para transações parceladas.
+    Faça um programa que receba os valores de 10 transações realizadas, separando em listas as transações parceladas e transações à vista.
+    Apresente, ao fim do programa, os seguintes dados:
+    - Total de compras à vista
+    - Total de compras parceladas
+    - Total das compras efetuadas
+    - O valor da primeira prestação das compras a prazo, considerando que serão pagas em três vezes.
+    */
+
+    //ENTRADA
+    let totalAVista = 0;
+    let totalParcelado = 0;
+    let valorPrimeiraParcela = 0;
+    //PROCESSAMENTO
+    for (let i = 1; i <= 10; i++) {
+       let valorTransacao = parseFloat(prompt(`Informe o valor da transação nº${i}: `));
+       while (isNaN(valorTransacao) || valorTransacao <= 0) {
+            alert(`INFORME UM VALOR VÁLIDO!`);
+            valorTransacao = parseFloat(prompt(`Informe o valor da transação nº${i}: `));
+       }
+       let tipoTransacao = prompt(`Informe o tipo de transação: (V-À vista, P-Parcelada)`).trim().toUpperCase();
+       while (tipoTransacao != "P" && tipoTransacao != "V") {
+            alert(`Informe um tipo de transação válida!`);
+            tipoTransacao = prompt(`Informe o tipo de transação: (V-À vista, P-Parcelada)`).trim().toUpperCase();
+       }
+       if (tipoTransacao == "P") {
+        totalParcelado += valorTransacao;
+       } else {
+        totalAVista += valorTransacao;
+       }
+    }
+    let mensagem = `A soma das comrpas à vista é R$ ${totalAVista.toFixed(2)}.\n`;
+    mensagem += `A soma das compras parceladas é R$ ${totalParcelado.toFixed(2)}.\n`;
+    mensagem += `O total das compras efetuadas é R$ ${(totalAVista + totalParcelado).toFixed(2)}.\n`;
+    mensagem += `O valor da primeira parcela das compras parceladas é R$ ${(totalParcelado / 3).toFixed(2)}.\n`;
+    //SAÍDA
+    alert(mensagem);
+</script>

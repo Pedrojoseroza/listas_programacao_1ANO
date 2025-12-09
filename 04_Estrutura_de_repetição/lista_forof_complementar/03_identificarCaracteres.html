@@ -1,0 +1,23 @@
+<script>
+    //Problema: Identificar Caracteres
+    /*
+    Peça para o usuário informar uma palavra. Após, identifique a quantidade de vogais e de consoantes que existem na palavra informada pelo usuário.
+    Apresente as quantidades no final do programa.
+    */
+
+    //Entrada
+    let palavra = prompt(`Informe uma palavra qualquer: `).trim().toUpperCase();
+    let letras = palavra.split("");
+    let vogais = [];
+    let consoantes = [];
+    //Processamento
+    for (const letra of letras) {
+        if (letra == "A" || letra == "E" || letra == "I" || letra== "O"|| letra == "U") {
+            vogais.push(letra);
+        } else {
+            consoantes.push(letra);
+        }
+    }
+    //Saída
+    alert(`A palavra informada tem ${vogais.length} vogais e ${consoantes.length} consoantes.`);
+</script>

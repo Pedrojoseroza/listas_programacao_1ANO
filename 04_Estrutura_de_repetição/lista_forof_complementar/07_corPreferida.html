@@ -1,0 +1,37 @@
+<script>
+    //Problema: Cor Preferida
+    /*
+    Considere a seguinte lista de cores:
+    let cores = ["Branco", "Azul", "Marrom", "Cinza", "Verde", "Amarelo", "Vermelho", "Preto"];
+    Pergunte ao usuário qual das cores da lista que ele gosta.
+    Apresente as cores preferidas e a quantidade de cores que o usuário gosta.
+    */
+   
+   //Entrada
+   let cores = ["Branco", "Azul", "Marrom", "Cinza", "Verde", "Amarelo", "Vermelho", "Preto"];
+   const coresPreferidas = [];
+   let validMessage = true;
+   //Processamento
+    for (const cor of cores) {
+        let gosto = prompt(`Você gosta da cor ${cor}?(Sim ou Não)`).trim().toLowerCase();
+        switch (gosto) {
+            case "sim":
+            case "s":
+            coresPreferidas.push(cor); 
+                break;
+            case "não":
+            case "n":
+                break;
+            // NÃO FAZ NADAAAAAAAAAAAA;    
+            default:
+            validMessage = false;
+                break;
+        }
+    }
+    //Saída
+    if (validMessage) {
+        alert(`Você tem ${coresPreferidas.length} cor preferida, sendo ${coresPreferidas.join(", ")}.`);
+    } else {
+        alert(`Informe somente sim ou não.`);
+    }
+</script>

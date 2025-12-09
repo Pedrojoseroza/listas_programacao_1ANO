@@ -1,0 +1,22 @@
+<script>
+    /*
+    Reajuste de Preço
+Imagine que você aplicará uma correção nos preços dos produtos que estão na sua loja. O Array de preços é o:
+catalogo = [89.90, 750.00, 1200.50, 40.00];
+Você deve perguntar para o usuário qual a porcentagem de aumento e, então, calcular os novos preços dos produtos.
+Apresente para o usuário, no final do programa, a soma de todos os preços que estão no Array.
+    */
+    const catalogo = [89.90, 750.00, 1200.50, 40.00];
+    let porcentagem  = parseFloat(prompt(`Informe uma porcentagem para o aumento dos preços dos produtos na loja: `));
+    while (isNaN(porcentagem || porcentagem < 0)) {
+        alert(`INFORME UM VALOR VÁLIDO!!!`);
+        porcentagem  = parseFloat(prompt(`Informe uma porcentagem VÁLIDA para o aumento dos preços dos produtos na loja: `));
+    }
+    //PROCESSAMENTO
+    let totalPreco = 0;
+    for (const preco of catalogo) {
+        totalPreco += preco + preco * catalogo;
+    }
+    // SAÍDA
+    alert(`O preço de todos os produtos da loja somados é R$ ${totalPreco.toFixed(2)}.`);
+</script>

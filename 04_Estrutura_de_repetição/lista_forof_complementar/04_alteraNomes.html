@@ -1,0 +1,37 @@
+<script>
+    //Problema: Alterar Nomes
+    /*
+    Considere a existência dos seguintes nomes:
+    let nomes = ["Hilário", "Rafaela", "José", "Bárbara", "Fábio", "Júlia"];
+    Verifique se esses nomes contém letras com acento agudo e substitua por letras sem acento agudo.
+    Apresente a lista corrigida ao final do programa.
+    */
+    //Entrada
+    let nomes = ["Hilário", "Rafaela", "José", "Bárbara", "Fábio", "Júlia"];
+    let nomesCorrigidos = [];
+    //Processamento
+    for (let nome of nomes) {
+    nome = nome.toUpperCase();
+    switch (true) {
+        case nome.includes("Á"):
+            nome = nome.replace("Á", "A");
+            break;
+        case nome.includes("É"):
+            nome = nome.replace("É", "E");
+            break;
+        case nome.includes("Í"):
+            nome = nome.replace("Í", "I");
+            break;
+        case nome.includes("Ó"):
+            nome =  nome.replace("Ó", "O");
+            break;
+        case nome.includes("Ú"):
+            nome = nome.replace("Ú", "U");
+            break;
+    }
+    nome = nome.toLowerCase();
+    nomesCorrigidos.push(nome);
+}
+    //Saída
+    alert(nomesCorrigidos.join(", "));
+</script>

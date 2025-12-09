@@ -1,0 +1,27 @@
+<script>
+    /*
+    Palavra Mais Longa
+Considere o seguinte Array de palavras: palavras = ['javascript', 'html', 'css', 'desenvolvimento', 'web'];
+Peça para o usuário fornecer o próprio nome e, após, inclua também o nome do usuário no Array.
+Você precisa, baseando-se no conteúdo deste Array, descobrir qual a palavra mais longa.
+Apresente para o usuário qual é a palavra mais longa contida no Array.
+    */
+    const palavras = ['javascript', 'html', 'css', 'desenvolvimento', 'web'];
+    let nomeUsuario = prompt(`Informe seu próprio nome: `).trimLeft().trimRight();
+    while (!isNaN(nomeUsuario)) {
+        alert(`INFORME UM NOME VÁLIDO!!!`);
+        nomeUsuario = prompt(`Informe seu próprio nome novamente: `).trimLeft().trimRight();        
+    }
+    //PROCESSAMENTO
+    palavras.push(nomeUsuario);
+    let maiorPalavra = "";
+    for (const palavra of palavras) {
+        if (maiorPalavra.length < palavra.length) {
+            maiorPalavra = palavra
+        } else if (maiorPalavra.length === palavra.length) {
+            maiorPalavra  += " e " + palavra
+        }
+    }
+    //SAÍDA
+    alert(`A maior palavra na lista de arrays é ${maiorPalavra}.`);
+</script>

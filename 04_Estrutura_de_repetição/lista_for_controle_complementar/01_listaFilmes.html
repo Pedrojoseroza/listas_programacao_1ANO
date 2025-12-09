@@ -1,0 +1,30 @@
+<script>
+    //PROBLEMA
+    /*
+    Pergunte ao usuário quantos filmes deseja cadastrar.
+    Considere que os gêneros dos filmes que serão cadastrados serão Comédia, Drama e Romance.
+    Para cada filme que o usuário inserir, pergunte o gênero do filme e o adicione na lista correspondente.
+    Apresente os gêneros e os seus respectivos filmes, que foram informados pelo usuário.
+    ***Não apresente listas que não tiveram filme cadastrado.
+    */
+
+    //ENTRADA
+    let quantiFilmes = parseInt(prompt(`Informe quantos filmes deseja cadastrar: `));
+    while (isNaN(quantiFilmes) || quantiFilmes < 0) {
+        alert(`INFORME UMA QUANTIDADDE DE FILMES VÁLIDAS!`);
+        quantiFilmes = parseInt(prompt(`Informe quantos filmes deseja cadastrar: `));    
+    }
+    const filmesComedias = [];
+    const filmesDrama = [];
+    const filmesRomance = [];
+    for(let i = 0; i < quantiFilmes; i++) {
+       let filme = prompt(`Informe o nome do filme: `);
+       let genero = prompt(`Informe o gênero do filme "${filme}": (1-Comédia, 2-Drama e 3-Romance):`).trim().toUpperCase();
+    }
+    //PROCESSAMENTO
+    
+    
+    //SAÍDA
+    
+    
+</script>

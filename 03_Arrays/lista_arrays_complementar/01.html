@@ -1,0 +1,52 @@
+<script>
+  /*
+    PROBLEMA: Organizando uma Fila de Atendimento
+    Simule uma fila de atendimento onde uma nova pessoa chega e entra no final da fila, e a pessoa que estava na primeira posição é atendida e sai da fila.
+
+    Instruções:
+
+    Declare um array filaDeAtendimento com os nomes: ["Ana", "Bruno", "Carla"].
+    Simule a chegada de um novo cliente. Use um método para adicionar o nome ao final do array, sendo que este nome será informado pelo usuário.
+    Considere que um cliente já foi atendido. Pergunte ao usuário qual foi o cliente atendido e use o método splice para removê-lo do array.
+    Exiba a lista de clientes na fila atualizada.
+    */
+
+  //ENTRADA
+  let filaDeAtendimento = ["Ana", "Bruno", "Carla"];
+  const newCliente = prompt(
+    `Informe o nome do cliente que acabaste de chegar: `
+  );
+  const oldCliente = prompt(
+    `Informe qual dos clientes já foi atendido ((A)na ou (B)runo ou (C)arla): `
+  )
+    .toUpperCase()
+    .trim();
+  //PROCESSAMENTO
+  let messageValid = true;
+  switch (oldCliente) {
+    case "A":
+    case "ANA":
+      filaDeAtendimento.splice(0, 1);
+      filaDeAtendimento.push(newCliente);
+      break;
+    case "B":
+    case "BRUNO":
+      filaDeAtendimento.splice(1, 1);
+      filaDeAtendimento.push(newCliente);
+      break;
+    case "C":
+    case "CARLA":
+      filaDeAtendimento.splice(2, 1);
+      filaDeAtendimento.push(newCliente);
+      break;
+    default:
+      messageValid = false;
+      break;
+  }
+  //SAÍDA
+  if (messageValid) {
+    alert(`A nova lista é ${filaDeAtendimento.join(", ")}.`);
+  } else {
+    alert(`Informe valores válidos!!!!!!!!!!!!!!!!!!!!`);
+  }
+</script>

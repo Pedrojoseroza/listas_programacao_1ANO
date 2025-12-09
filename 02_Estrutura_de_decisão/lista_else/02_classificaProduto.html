@@ -1,0 +1,38 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: CLASSIFICAÇÃO DE PRODUTO
+    Faça um script que peça para o usuário informar o código de um determinado produto e mostre a sua classificação, considerando os seguintes dados de entrada e a sua mensagem correspondente:
+    - Código 1: Alimento não-perecível
+    - Código 2, 3 ou 4: Alimento perecível
+    - Código 5 ou 6: Vestuário
+    - Código 7: Higiene Pessoal
+    - Código 8 até 15: Limpeza e Utensílios Domésticos
+    - Código 16 até 20: Outros
+    - Qualquer outro código: Código inválido
+    */
+
+    //ENTRADA
+    const codigo = Number(prompt(`Informe o código de um produto.`));
+    //PROCESSAMENTO
+    let classificacao = "O seu produto é "
+    if (codigo <= 20 && codigo > 0 && Math.round(codigo) === codigo) {
+        if (codigo === 1) {
+            classificacao = classificacao + `alimento não-perecível.`;
+        } else if (codigo === 2 || codigo === 3 || codigo === 4) {
+            classificacao = classificacao + `alimento perecível.`;
+        } else if (codigo === 5 || codigo === 6) {
+            classificacao = classificacao + `vestuário.`;
+        } else if (codigo === 7) {
+            classificacao = classificacao + `higiene pessoal.`;
+        } else if (8 <= codigo && codigo <= 15) {
+            classificacao = classificacao + `limpeza e utensílios domésticos.`;
+        } else {
+            classificacao = classificacao + `outros.`;
+        }   
+    } else {
+        classificacao = "Código inválido.";
+    }
+    //SAÍDA
+    alert(classificacao);
+</script>

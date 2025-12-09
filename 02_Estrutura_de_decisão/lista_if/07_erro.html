@@ -1,0 +1,81 @@
+<script>
+  //ENTRADA
+  const valorSaque = Number(prompt(`Informe qual valor você pretende sacar(mínimo 10 reais e máximo 600)`));
+    let mensagem = "";
+  const notasDe100 = Math.floor(valorSaque / 100);
+  const notasDe50 = Math.floor((valorSaque % 100) / 50);
+  const notasDe10 = Math.floor((valorSaque % 50) / 10);
+  const notasDe5 = Math.floor((valorSaque % 10) / 5);
+  const moedasDe1 = valorSaque % 5;
+  // Acima está a quantidade de notas que formamos, sempre arredodando para baixo para que não tenhamos números quebrados
+  //Com todos as 5 notas possiveis
+  if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && notasDe10 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque}, você precisará de ${notasDe100} notas de 100, ${notasDe50} notas de 50, ${notasDe10} notas de 10, ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+    // Com 4 notas 
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && notasDe10 !== 0 && notasDe5 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe50} notas de 50, ${notasDe10} notas de 10 e ${notasDe5} notas de 5.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && notasDe10 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe50} notas de 50, ${notasDe10} notas de 10 e ${moedasDe1} moedas de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe50} notas de 50, ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe10 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe10} notas de 10, ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe50 !== 0 && notasDe10 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará ${notasDe50} notas de 50, ${notasDe10} notas de 10, ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+    //Com 3 notas
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && notasDe10 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe50} notas de 50 e ${notasDe10} notas de 10.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && notasDe5 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe50} notas de 50 e ${notasDe5} notas de 5 .`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe10 !== 0 && notasDe5 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe10} notas de 10, ${notasDe5} notas de 5`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe50 !== 0 && notasDe10 !== 0 && notasDe5 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe50} notas de 50, ${notasDe10} notas de 10, ${notasDe5} notas de 5.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe50} notas de 50 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe10 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe10} notas de 10 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe50 !== 0 && notasDe10 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe50} notas de 50, ${notasDe10} notas de 10, e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100, ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe50 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe50} notas de 50, ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe10 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe10} notas de 10, ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+    // Com 2 notas
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100 e ${notasDe50} notas de 50.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe10 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100 e ${notasDe10} notas de 10.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe5 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100 e ${notasDe5} notas de 5.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe50 !== 0 && notasDe10 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe50} notas de 50 e ${notasDe10} notas de 10`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe50 !== 0 && notasDe5 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe50} notas de 50 e ${notasDe5} notas de 5`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe50 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe50} notas de 50 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe10 !== 0 && notasDe5 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe10} notas de 10 e ${notasDe5} notas de 5`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe10 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe10} notas de 10 e ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe5} notas de 5 e ${moedasDe1} de 1 real.`;
+  // 1 nota somente
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0 && notasDe50 !== 0 && notasDe10 !== 0 && notasDe5 !== 0 && moedasDe1 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${moedasDe1} de 1 real.`;
+  } else if (valorSaque > 10 && valorSaque < 600 && notasDe100 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe100} notas de 100.`;
+ } else if (valorSaque > 10 && valorSaque < 600 && notasDe50) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe50} notas de 50.`;
+ } else if (valorSaque > 10 && valorSaque < 600 && notasDe10 !== 0) {
+    mensagem = `Para sacar R$ ${valorSaque} você precisará de ${notasDe10} notas de 10.`;
+ } else {
+  mensagem = `Valor de saque ( R$ ${valorSaque}) inválido, por favor, reinicie.`;
+ } 
+ // SAÍDA
+ alert(mensagem);
+</script>

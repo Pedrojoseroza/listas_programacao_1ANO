@@ -1,0 +1,30 @@
+<script>
+    //Problema: Acertar o número
+    /*
+    O computador escolhe um número aleatório de 1 a 30, e o usuário precisa adivinhar. O programa dá dicas ("maior" ou "menor") até acertar.
+    */
+
+    //ENTRADA
+    const numSortido = Math.floor(Math.random() * (30 - 1 + 1)) + 1;
+    console.log(numSortido);
+    let tentativa = parseInt( prompt(`Tente adivinhar o número gerado pelo computador entre 1 a 30: `));
+    while (isNaN(tentativa) || tentativa < 1 || tentativa > 30) {
+        alert(`INFORME UM NÚMERO VÁLIDO!`);
+        tentativa = parseInt(prompt(`Tente adivinhar o número gerado pelo computador entre 1 a 30: `));
+    }
+    //PROCESSAMENTO
+    while (tentativa != numSortido) {
+        if (tentativa > numSortido) {
+            alert(`O número é menor que ${tentativa}!`);
+        } else {
+            alert(`O número é maior que ${tentativa}!`);
+        }
+        tentativa = parseInt( prompt(`Tente adivinhar o número gerado pelo computador entre 1 a 30: `));
+        while (isNaN(tentativa) || tentativa < 1 || tentativa > 30) {
+        alert(`INFORME UM NÚMERO VÁLIDO!`);
+        tentativa = parseInt(prompt(`Tente adivinhar o número gerado pelo computador entre 1 a 30: `));
+    }
+    }
+    //SAÍDA
+    alert(`PARABÉNS! Você acertou o número!`);
+</script>

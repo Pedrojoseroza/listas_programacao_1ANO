@@ -1,0 +1,32 @@
+<meta charset="UTF-8">
+<script>
+    //PROBLEMA
+    /*
+    Faça um algoritmo que pergunte ao usuário quantos números primos deseja descobrir.
+    Desenvolva um programa que identifique a quantidade de números primos desejada pelo usuário.
+    Apresente a lista de números primos na tela.
+    */
+
+    //ENTRADA  
+    const listaPrimo = [];
+    let quantPrimo = parseInt(prompt(`Informe a quantidade de número primos que você deseja: `));
+    while (isNaN(quantPrimo) || quantPrimo <= 0) {
+        alert(`Por favor, insira uma quantidade válida!`);
+        quantPrimo = parseInt(prompt(`Informe a quantidade de número primos que você deseja: `));
+    }
+    //PROCESSAMENTO
+    for (let i = 2; quantPrimo > listaPrimo.length; i++) {
+        let ePrimo = true;
+        for (let j = 0; j < listaPrimo.length; j++) {
+            if (i % listaPrimo[j] == 0) {
+                ePrimo = false;
+                break;
+            }
+        }
+        if (ePrimo) {
+            listaPrimo.push(i);
+        }
+    }
+    //SAÍDA
+    alert(`Os ${quantPrimo} primeiros primos são: ${listaPrimo.join(", ")}.`);
+</script>

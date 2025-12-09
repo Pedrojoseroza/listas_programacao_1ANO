@@ -1,0 +1,28 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: MÉDIA DO ALUNO
+    Pergunte ao professor quantas notas o aluno obteve. Na sequência, usando for, peça para o professor informar todas as notas do aluno.
+    Calcule a média das notas e apresente o resultado na tela.
+    */
+
+    //ENTRADA
+    let quantiNotas = parseInt(prompt(`Informe quantas notas o aluno teve: `));
+    while (quantiNotas <= 0 || isNaN(quantiNotas)){
+        alert(`Informe uma quantidade de notas válidas!!!`);
+         quantiNotas = parseInt(prompt(`Informe quantas notas o aluno teve: `));
+    }
+    let soma = 0;
+    //PROCESSAMENTO
+    for (let i = 1; i <= quantiNotas; i++) {
+        let nota = parseFloat(prompt(`Informe a nota do aluno: `));
+        while (nota < 0 ||isNaN(nota)) {
+            alert(`Informe uma nota válida!`); 
+            nota = parseFloat(prompt(`Informe a nota válida do aluno: `));
+        }
+        soma += nota;
+    }
+    const media = soma / quantiNotas;
+    //SAÍDA
+    alert(`A média do aluno é: ${media.toFixed(2)}`);
+</script>

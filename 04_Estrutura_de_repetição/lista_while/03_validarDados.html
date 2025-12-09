@@ -1,0 +1,45 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: VALIDAR DADOS DO USUÁRIO
+    Faça um programa que leia e valide as seguintes informações:
+    Nome: maior que 3 caracteres;
+    Idade: entre 0 e 150;
+    Salário: maior que zero;
+    Sexo: 'f' ou 'm';
+    Estado Civil: 's', 'c', 'v', 'd';
+    */
+    //ENTRADA
+    let nome = prompt(`Informe um nome com mais de 3 caracteres: `).trim();
+    while (nome.length < 3) {
+        alert(`INFORME UM NOME VÁLIDO!`);    
+        nome = prompt(`Informe um nome com mais de 3 caracteres: `).trim();
+    }
+    let idade = Number(prompt(`Informe uma idade entre 0 e 150: `));
+    while (isNaN(idade) || idade < 0 || idade > 150) {
+        alert(`INFORME UMA IDADE VÁLIDA!`);
+        idade = Number(prompt(`Informe uma idade entre 0 e 150: `));
+    }
+    let salario = parseFloat(prompt(`Informe um sálario maior que 0: `));
+    while (salario <= 0 || isNaN(salario)) {
+        alert(`INFORME UMA ENTRADA VÁLIDA!`);
+        salario = parseFloat(prompt(`Informe um sálario maior que 0: `));
+    }
+    let sexo = prompt(`Informe seu sexo: (F-feminino ou M-masculino):`).trim().toUpperCase();
+    while (sexo != "F" && sexo !='M' && sexo != "FEMININO" && sexo != "MASCULINO") {
+        alert(`INFORME UM SEXO VÁLIDO!!!`);
+        sexo = prompt(`Informe seu sexo: (F-feminino ou M-masculino):`).trim().toUpperCase();
+    }
+    let estadoCivil = prompt(`Informe seu estado cívil: (S-Solteiro, C-Casado, V-Viúvo e D-Divorciado)`).trim().toUpperCase();
+    while (estadoCivil != "S" && estadoCivil != "SOLTEIRO" && estadoCivil != "C" && estadoCivil != "CASADO" && estadoCivil != "V" && estadoCivil != "VIÚVO" && estadoCivil != "D" && estadoCivil != "DIVORCIADO") {
+        alert(`ESTADO CÍVIL INVÁLIDO!!`);
+        estadoCivil = prompt(`Informe seu estado cívil: (S-Solteiro, C-Casado, V-Viúvo e D-Divorciado)`).trim().toUpperCase();
+    }
+    document.write(`
+    Nome: ${nome}<br> 
+    idade: ${idade}<br>
+    salário: ${salario}<br>
+    sexo: ${sexo}<br>
+    estado Civil (S-Solteiro, C-Casado, V-Viúvo e D-Divorciado): ${estadoCivil} <br>
+    `)
+</script>

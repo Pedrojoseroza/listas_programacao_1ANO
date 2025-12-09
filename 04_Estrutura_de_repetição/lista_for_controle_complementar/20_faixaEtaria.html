@@ -1,0 +1,55 @@
+<script>
+    //PROBLEMA
+    /*
+    Desenvolva um programa que receba a idade de 10 pessoas. Após, calcule e mostre:
+    - A quantidade de pessoas em cada faixa etária
+    - A percentagem de pessoas em cada faixa etária
+
+    Faixas etárias:
+    1ª: Até 15 anos
+    2ª: De 16 a 30 anos
+    3ª: De 31 a 45 anos
+    4ª: De 46 a 60 anos
+    5ª: Acima de 61 anos
+    */
+    //ENTRADA
+    let etaria1 = 0;
+    let etaria2 = 0;
+    let etaria3 = 0;
+    let etaria4 = 0;
+    let etaria5 = 0;
+    //PROCESSAMENTO
+    for (let i = 1; i <= 10; i++) {
+        let idade = parseInt(prompt(`Informe a idade da ${i}ª pessoa: `));
+        while (isNaN(idade) || idade < 0 || idade > 300) {
+            alert(`INFORME UMA IDADE VÁLIDA!`);
+            idade = parseInt(prompt(`Informe a idade da ${i}ª pessoa: `));
+        }
+        switch (true) {
+            case idade < 15:
+                etaria1++;
+                break;
+            case idade <= 30:
+                etaria2++;
+                break;
+            case idade <= 45:
+                etaria3++;
+                break;
+            case idade <= 60:
+                etaria4++;
+                break;
+            default:
+                etaria5++;
+                break;
+        }
+    }
+    //SAÍDA
+    alert(`A quantidade de pessoas na faixa etaria de até 15 anos é de ${etaria1}, isso representa ${etaria1/10 * 100}% do todo \nA quantidade de pessoas na faixa etaria de 16 a 30 anos é de ${etaria2}, isso representa ${etaria2/10 * 100}% do todo \nA quantidade de pessoas na faixa etaria de 31 a 45 anos é de ${etaria3}, isso representa ${etaria3/10 * 100}% do todo \nA quantidade de pessoas na faixa etaria de 46 a 60 anos é de ${etaria4}, isso representa ${etaria4/10 * 100}% do todo \n A quantidade de pessoas com mais de 60 anos é de ${etaria5}, isso representa ${etaria5/10 * 100}% do todo.`);
+    /*
+    1ª: Até 15 anos
+    2ª: De 16 a 30 anos
+    3ª: De 31 a 45 anos
+    4ª: De 46 a 60 anos
+    5ª: Acima de 61 anos
+    */
+</script>

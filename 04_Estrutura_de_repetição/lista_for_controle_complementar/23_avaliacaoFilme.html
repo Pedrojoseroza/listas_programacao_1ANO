@@ -1,0 +1,48 @@
+<script>
+    //PROBLEMA
+    /*
+    Desenvolva um programa que pergunte ao espectador a sua idade e a sua avaliação sobre o filme, sendo que deverá informar R para REGULAR e B para BOM.
+    Apresente os seguintes dados:
+    - A média de idade das pessoas que responderam que o filme era REGULAR
+    - A média de idade das pessoas que responderam que o filme era BOM
+    - A média de idade de todas as pessoas que assistiram ao filme
+    - O percentual de pessoas que classificou o filme como REGULAR
+    - O percentual de pessoas que classificou o filme como BOM
+    */
+   // Considerando 10 espectadores
+    //ENTRADA
+    const listaIdadeRegular = [];
+    const listaIdadeBom = [];
+    //PROCESSAMENTO
+    for (let i = 1; i <= 10; i++) {
+        let avaliacaoFilme = prompt(`O que você achou do filme? (R-Regular ou B-Bom) `).trim().toUpperCase() // Não pode achar o filme RUim???
+        // Fábio ditador
+        while (avaliacaoFilme != "R" && avaliacaoFilme != "B") {
+            alert(`(R-Regular ou B-Bom)`);
+            avaliacaoFilme = prompt(`O que você achou do filme? (R-Regular ou B-Bom) `).trim().toUpperCase();
+        }
+       let idade = parseInt(prompt(`Informe a sua idade: `));
+       while (isNaN(idade) || idade < 0) {
+            alert(`Informe uma idade válida!`);
+            idade = parseInt(prompt(`Informe a sua idade: `));
+       }
+       if (avaliacaoFilme == "B") {
+        listaIdadeBom.push(idade);
+       } else {
+        listaIdadeRegular.push(idade);
+       }
+    }
+    const mediaIdadeRegular = listaIdadeRegular.reduce((soma, e) => {return soma + e},0) / listaIdadeRegular.length;
+    const mediaIdadeBom = listaIdadeBom.reduce((soma, e) => {return soma + e},0) / listaIdadeBom.length;
+    const mediaIdades = listaIdadeBom.concat(listaIdadeRegular).reduce((soma, e) => {return soma + e},0) / (listaIdadeBom.length + listaIdadeRegular.length);
+    // Percentuais
+    const percentualRegular = listaIdadeRegular.length / (listaIdadeBom.length + listaIdadeRegular.length) * 100
+    const percentualBom = listaIdadeBom.length / (listaIdadeBom.length + listaIdadeRegular.length) * 100
+    let message = `A média de idade das pessoas que responderam que o filme era REGULAR é: ${mediaIdadeRegular.toFixed(2)}.\n`;
+    message += `A média de idade das pessoas que responderam que o filme era BOM é: ${mediaIdadeBom.toFixed(2)}.\n`
+    message += `A média de idade de todas as pessoas que assistiram ao filme: ${mediaIdades.toFixed(2)}\n`
+    message += `O percentual de pessoas que classificou o filme como REGULAR é: ${percentualRegular}%.\n`;
+    message += `O percentual de pessoas que classificou o filme como BOM é: ${percentualBom}%.\n`;
+    //SAÍDA
+    alert(message);
+</script>

@@ -1,0 +1,44 @@
+<script>
+    //Problema: Cidades e Estados
+    /*
+    Considere a seguinte lista de Cidades:
+    let cidades = ["Porto Alegre", "Curitiba", "Florianópolis", "Joinville", "Blumenau", "Gramado", "Santa Maria", "Londrina", "Itajaí"];
+    Pergunte ao usuário a qual estado pertence cada uma das cidades e adicione em listas separadas, sendo uma lista para cada estado.
+    No final do programa apresente os estados com as suas respectivas cidades. Porém, ordene a apresentação das listas, apresentando de forma decrescente pela quantidade de cidades que o estado possui.
+    */
+   
+   //Entrada
+   let cidades = ["Porto Alegre", "Curitiba", "Florianópolis", "Joinville", "Blumenau", "Gramado", "Santa Maria", "Londrina", "Itajaí"];
+   const SC = [];
+   const RS = [];
+   const PR = [];
+   let validInput = true;
+    //Processamento
+    for (const city of cidades) {
+        let estado = prompt(`De qual estado é a cidade "${city}"?(Santa Catarina, Rio Grande do Sul ou Paraná?)`).trimRight().trimLeft().toUpperCase();
+        switch (estado) {
+            case "SC":
+            case "SANTA CATARINA":
+                SC.push(city);    
+                break;
+            case "RS":
+            case "RIO GRANDE DO SUL":
+                RS.push(city);    
+                break;
+            case "PR":
+            case "PARANÁ":
+            case "PARANA":
+                PR.push(city);    
+                break;
+            default:
+                validInput = false;
+                break;
+        }
+    } 
+    //Saída
+    if (validInput) {
+        alert(`As cidades de Santa Catarina são: ${SC.join(", ")}\n As cidades do Rio Grande do Sul são ${RS} \n As cidades do Paraná são: ${PR}.`);
+    } else {
+        alert(`Informe somente ESTADOS VÁLIDOS!!`);
+    }
+</script>

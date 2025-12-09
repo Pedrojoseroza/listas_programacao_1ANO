@@ -1,0 +1,27 @@
+<script>
+    /*
+    PROBLEMA: ORDEM DECRESCENTE
+    Faça um script que leia três números e mostre-os em ordem decrescente.
+    */
+    //ENTRADA
+    const numero1 = parseInt(prompt(`Informe um número inteiro`));
+    const numero2 = parseInt(prompt(`Informe um número inteiro`));
+    const numero3 = parseInt(prompt(`Informe um número inteiro`));
+    let frase = "Seus números em ordem Decrescente é "
+      //PROCESSAMENTO
+    if (numero1 >= numero2 && numero2 >= numero3) {
+        frase = frase + `${numero1} ${numero2} ${numero3}.` 
+    } else if (numero1 >= numero2 && numero1 <= numero2) {
+        frase = frase + `${numero3} ${numero1} ${numero2}.`
+    } else if (numero1 <= numero2 && numero2 <= numero3) {
+        frase = frase + `${numero3} ${numero2} ${numero1}.`
+    } else if (numero1 >= numero3 && numero3 >= numero2) {
+        frase = frase + `${numero1} ${numero3} ${numero2}.` 
+    } else if (numero2 >= numero1 && numero1>= numero3) {
+        frase = frase + `${numero2} ${numero1} ${numero3}.`
+    } else {
+        frase = frase + `${numero2} ${numero3} ${numero1}.`
+    }
+    //SAÍDA
+    document.write(frase);
+</script>

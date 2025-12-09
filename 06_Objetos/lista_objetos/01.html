@@ -1,0 +1,32 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: ÁREA DO RETÂNGULO
+    Crie um objeto chamado retangulo com as propriedades base e altura, e crie um método para calcular a área do retângulo.
+    */
+    
+    //ENTRADA
+    const retangulo = {
+        altura: 0,
+        base: 0,
+        calcArea(){
+            return this.base * this.altura;
+        }
+    }
+
+    //PROCESSAMENTO
+    let baseUsuario = parseFloat(prompt(`Informe um valor para a base do retângulo: `));
+    while (isNaN(baseUsuario) || baseUsuario < 0 || baseUsuario === Infinity) {
+        alert(`INFORME UM VALOR VÁLIDO PARA A BASE!`);
+        baseUsuario = parseFloat(prompt(`Informe um valor para a base do retângulo: `));
+    }
+    retangulo.base = baseUsuario;
+    let alturaUsuario = parseFloat(prompt(`Informe um valor para a altura do retângulo: `));
+    while (isNaN(alturaUsuario) || alturaUsuario < 0 || alturaUsuario == Infinity) {
+        alert(`INFORME UM VALOR VÁLIDO PARA A altura!`);
+        alturaUsuario = parseFloat(prompt(`Informe um valor para a altura do retângulo: `));
+    }
+    retangulo.altura = alturaUsuario;
+    //SAÍDA
+    alert(`A área do retângulo informado é: ${retangulo.calcArea()} u.m²(Unidade de medida).`);
+</script>

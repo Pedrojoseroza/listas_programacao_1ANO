@@ -1,0 +1,31 @@
+<script>
+    /*
+    PROBLEMA: TESTA LADOS DE TRIÂNGULO
+    Receba os três lados de um triângulo. Informe se os valores podem ser um triângulo. Indique, caso os lados formem um triângulo, se o mesmo é: equilátero, isósceles ou escaleno. Dica: pesquise sobre a regra para saber se os lados formam um triângulo e também sobre os tipos de triângulos.
+    */
+    //Para determinar se três lados podem formar um triângulo, é preciso verificar a condição de existência: a soma de dois lados deve ser sempre maior que o terceiro lado
+    //ENTRADA
+    const aLado = Number(prompt(`Informe um número que será um lado do triângulo.`));
+    const bLado = Number(prompt(`Informe um número que será um lado do triângulo.`));
+    const cLado = Number(prompt(`Informe um número que será um lado do triângulo.`));
+    //PROCESSAMENTO
+    let tipoDetriangulo = "";
+    let podeFormarUmTriângulo = true;
+    if ((aLado + bLado) > cLado && (aLado + cLado) > bLado && (bLado + cLado) > aLado) {
+        alert(`Os lados ${aLado}, ${bLado} e ${cLado} podem formar um triângulo`)
+    } else {
+        alert(`Os lados ${aLado}, ${bLado} e ${cLado} NÃO podem formar um triângulo`)
+        podeFormarUmTriângulo = false;
+    }
+    if (podeFormarUmTriângulo === true && aLado === bLado && aLado === cLado) {
+        tipoDetriangulo = "O triângulo é do tipo Equilátero";
+    } else if (podeFormarUmTriângulo === true && (aLado === bLado || aLado === cLado || cLado === bLado)) {
+        tipoDetriangulo = "O triângulo é do tipo Isósceles"
+    } else if (podeFormarUmTriângulo === true) {
+        tipoDetriangulo = " O triângulo é do tipo Escaleno";
+    } else {
+        tipoDetriangulo = "Não é um triângulo, logo não tem tipo.";
+    }
+    //SAÍDA
+    alert(tipoDetriangulo);
+</script>

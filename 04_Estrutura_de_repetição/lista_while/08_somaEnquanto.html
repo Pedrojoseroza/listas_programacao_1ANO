@@ -1,0 +1,19 @@
+<script>
+    //Problema: Soma de números até um limite
+    /*
+    Peça para o usuário inserir números sucessivamente e some - os.O programa para quando o usuário inserir 0 e então exibe a soma total.
+    */
+    
+    //ENTRADA
+    let soma = 0;
+    let num = parseFloat(prompt(`Informe um número: `));
+     while (num != 0){
+        soma += num;
+        num = parseFloat(prompt(`Informe um número: `));
+    }
+    //PROCESSAMENTO
+
+
+    //SAÍDA
+    alert(`A soma de todos os números informados é: ${soma}.`);
+</script>

@@ -1,0 +1,39 @@
+<script>
+    //PROBLEMA
+    /*
+    Desenvolva um programa que receba o sexo e a idade de 10 pessoas.
+    Calcule e apresente:
+    - A média das idades das 10 pessoas
+    - A idade média das mulheres
+    - A idade média dos homens
+    */
+
+    //ENTRADA
+    let somaIdades = 0;
+    let somaIdadesMulheres = 0; 
+    let somaIdadesHomens = 0;
+    //PROCESSAMENTO
+    for (let i = 1; i <= 10; i++) {
+         let idade = parseInt(prompt(`Informe a idade da pessoa nº${i}: `));
+         while (isNaN(idade) || idade <= 0) {
+                alert(`INFORME UMA IDADE VÁLIDA!`);
+                idade = parseInt(prompt(`Informe a idade da pessoa nº${i}: `));
+         }
+         let sexo = prompt(`Informe o sexo da pessoa nº${i}: (M-Masculino, F-Feminino)`).trim().toUpperCase();
+         while (sexo != "M" && sexo != "F") {
+                alert(`Informe um sexo válido!`);
+                sexo = prompt(`Informe o sexo da pessoa nº${i}: (M-Masculino, F-Feminino)`).trim().toUpperCase();
+         }
+         somaIdades += idade;
+         if (sexo == "F") {
+          somaIdadesMulheres += idade;
+         } else {
+          somaIdadesHomens += idade;
+         } 
+    }
+    let mensagem = `A média das idades das 10 pessoas é ${ (somaIdades / 10).toFixed(2) } anos.\n`;
+    mensagem += `A idade média das mulheres é ${ (somaIdadesMulheres / 10).toFixed(2) } anos.\n`;
+    mensagem += `A idade média dos homens é ${ (somaIdadesHomens / 10).toFixed(2) } anos.\n`;
+    //SAÍDA
+    alert(mensagem);
+</script>

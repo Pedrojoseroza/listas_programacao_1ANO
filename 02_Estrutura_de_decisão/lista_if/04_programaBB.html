@@ -1,0 +1,21 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: ACRÉSCIMO DE NOTA NO PROGRAMA BB
+    Um professor instituiu o programa BB na sua disciplina. Nesse programa, um aluno com notas melhores (o big brother) “adota” um aluno com dificuldades (o little brother) e o ajuda a aprender, em troca de um incentivo em sua nota, que é dado em função de quanto ele ajudou o seu colega a melhorar o próprio resultado. Esse programa recebe a nota do little brother antes de receber ajuda, e a sua nota depois que o big brother o ajudou, e retorna o acréscimo que o big brother receberá em sua nota pela ajuda. O acréscimo é de 1/4 da diferença das notas, se for positivo.
+    */
+
+    //ENTRADA
+    const antesLBrother = Number(prompt(`Informe a sua nota antes de receber ajuda`));
+    const depoisLBrother = Number(prompt(`Informe  a sua nota depois de receber ajuda `));
+    //PROCESSAMENTO
+    let saida = "";
+    if (antesLBrother < depoisLBrother) {
+        const acrescimo = (depoisLBrother - antesLBrother) / 4;
+        saida = `Parabéns, houve melhora na nota do little Brother, o acréscimo na nota do Big Brother será de ${acrescimo}`;
+    } else {
+        saida = `Não houve melhora, o Big Brother não receberá acrescimo de nota.`
+    }
+    //SAÍDA
+    alert(saida);
+</script>

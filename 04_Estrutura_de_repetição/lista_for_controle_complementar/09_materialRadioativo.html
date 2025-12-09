@@ -1,0 +1,43 @@
+<script>
+    //PROBLEMA
+    /*
+    Desenvolva um programa que considere que o material radioativo perca metade da sua massa a cada 60 segundos.
+    Peça para o usuário qual a massa inicial e calcule quantas horas e minutos são necessários para que esse material tenha massa menor do que 1 grama.
+    Apresente, ao fim do programa, a massa inicial, massa final e o necessário para que atinja a massa determinada.
+    */
+
+    //ENTRADA
+    let massaInicial = parseFloat(prompt(`Informe um valor para a massa do nosso material radioativo(em gramas): `));
+    while (isNaN(massaInicial) || massaInicial <= 0) {
+        alert(`Informe uma massa válida!`);
+        massaInicial = parseFloat(prompt(`Informe um valor para a massa do nosso material radioativo(em gramas): `));
+    }
+    let massa = massaInicial;
+    //PROCESSAMENTO
+    let minutos = 0;
+    for (; massa > 1; minutos++) {
+        massa /= 2;
+    }
+    let horas = Math.floor(minutos / 60);
+    minutos = minutos % 60;
+    //SAÍDA
+    let mensagem = "";
+    if (horas > 0) {
+        mensagem = `A massa inicial do material era ${massaInicial} gramas e levou ${horas} hora`;
+        if (horas > 1) {
+            mensagem += "s";
+        }
+        mensagem += `e ${minutos} minuto`;
+        if (minutos > 0) {
+            mensagem += "s";
+        }
+        mensagem += ` para alcançar a massa de ${massa} gramas.`;
+    } else {
+        mensagem += `A massa inicial do material era ${massaInicial} gramas e levou ${minutos} minuto`;
+        if (minutos > 0) {
+            mensagem += "s";
+        }
+        mensagem += ` para alcançar a massa de ${massa} gramas.`
+    }
+    alert(mensagem);
+</script>

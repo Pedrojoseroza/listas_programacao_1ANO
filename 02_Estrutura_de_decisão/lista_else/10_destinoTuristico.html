@@ -1,0 +1,32 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: DESTINO TURÍSTICO
+    Peça para o usuário informar o preço do transporte aéreo para dois destinos de viagem (São Paulo, Rio de Janeiro).
+    
+    Peça também para informar o preço do hotel para os dois destinos (São Paulo, Rio de Janeiro) e quantos dias pretende ficar no destino.
+    
+    Calcule o custo final para cada um e apresente a melhor decisão, considerando que o destino pretendido será o com custo final mais baixo. 
+    
+    Apresente o destino final e o custo final da viagem para o destino.
+    */
+
+    //ENTRADA
+const precoTransporte1 = Number(prompt(`Informe o preço do transporte do  primeiro destino: (Rio de Janeiro) `));
+const precoTransporte2 = Number(prompt(`Informe o preço do transporte do  segundo destino: (São Paulo) `));
+const precoHotel1 = Number(prompt(`Informe o preço hotel para o primeiro destino: `));
+const precoHotel2 = Number(prompt(`Informe o preço hotel para o segundo destino: `));
+const dias = Number(prompt(`Informe quantos dias você pretende ficar no destino: `));
+// Considerei que ficaremos os mesmos tantos de dias nos dois destinos e que o preço informado do hotel é pela diária
+//PROCESSAMENTO
+let mensagem = "";
+const preco1 = precoTransporte1 + (precoHotel1 * dias);
+const preco2 = precoTransporte2 + (precoHotel2 * dias);
+if (preco1 < preco2) {
+    mensagem = `O seu destino final é Rio de Janeiro e o preço final da viagem é R$${preco1.toFixed(2)}.`;
+} else {
+    mensagem = `O seu destino final é São Paulo e o preço final da viagem é R$${preco2.toFixed(2)}.`;
+}
+    //SAÍDA
+    alert(mensagem);
+</script>

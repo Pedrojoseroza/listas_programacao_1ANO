@@ -1,0 +1,44 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: REMOVER SUV
+    Crie o seguinte array:
+    let carrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+    Pergunte ao usuário qual carro deseja REMOVER da lista.
+    Apresente a lista antiga de SUVs e a nova lista, após a remoção do veículo solicitado.
+    */
+   //ENTRADA
+    const carrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+    const antigoCarrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+    let letraCarro = prompt(`Informe qual dos carros deseja retirar da lista? \n (T)iggo, (S)portage, (Tu)cson e (E)cosport`).trim().toUpperCase();
+    //PROCESSAMENTO
+    let indice = 0;
+    let mensagemValida = true;
+    switch (letraCarro) {
+        case "T":
+            indice = carrosSUV.indexOf(`Tiggo`);
+            carrosSUV.splice(indice, 1);
+            break;
+        case "S":
+           indice = carrosSUV.indexOf(`Sportage`);
+           carrosSUV.splice(indice, 1);
+            break;
+        case "Tu": 
+            indice = carrosSUV.indexOf(`Tucson`);
+            carrosSUV.splice(indice, 1);
+            break;
+        case "E":
+            indice = carrosSUV.indexOf(`Ecosport`);
+            carrosSUV.splice(indice, 1);
+            break;
+        default:
+        mensagemValida = false;
+            break;
+    }
+    //SAÍDA
+    if (mensagemValida) {
+        alert(`A lista antiga de carros era ${antigoCarrosSUV.join(", ")} e a atual é ${carrosSUV.join(", ")}.`);
+    } else {
+        alert(`Informe um valor válido!!!`);
+    }
+</script>

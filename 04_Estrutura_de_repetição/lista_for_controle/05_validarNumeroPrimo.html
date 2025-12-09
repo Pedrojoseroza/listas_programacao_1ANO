@@ -1,0 +1,34 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: VALIDAR NÚMERO PRIMO
+    Faça um programa que peça para o usuário informar um número. Identifique se o número fornecido pelo usuário é um número primo e apresente na tela.
+    */
+
+    //ENTRADA
+    let numPrimo = parseInt(prompt(`Informe um número natural: `)); //Requisita um número inteiro maior que 0, pois não se utiliza primos se não forem naturais;
+    while (isNaN(numPrimo) || numPrimo < 0) {
+        let numPrimo = parseInt(prompt(`Informe um número natural VÁLIDO: `));
+    }
+    let ePrimo = true;
+
+    const divisores = []; //Para justificar para o usuário o porquê de não ser primo
+    //PROCESSAMENTO
+    if (numPrimo < 2) {
+        ePrimo = false;
+        alert(`O seu número não é primo.`);
+    } else {
+        for (let i = 2; i < numPrimo; i++) {
+            if (Number.isInteger(numPrimo / i)) {
+                ePrimo = false;
+                divisores.push(i);
+            }
+        }
+        //SAÍDA
+        if (ePrimo) {
+            alert(`O número ${numPrimo} é primo.`)
+        } else {
+            alert(`O número não é primo, pois é divisivel por: ${divisores.join(" - ")}.`);
+        }
+    }
+</script>

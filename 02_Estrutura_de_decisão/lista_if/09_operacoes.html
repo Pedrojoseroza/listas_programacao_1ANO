@@ -1,0 +1,73 @@
+<script>
+    /*
+    PROBLEMA: OPERAÇÃO MATEMÁTICA
+    Faça um script que leia 2 números e em seguida pergunte ao usuário qual operação ele deseja realizar. O resultado da operação deve ser acompanhado de uma frase que diga se o número é:
+    - par ou ímpar;
+    - positivo ou negativo;
+    - inteiro ou decimal.
+    */
+
+    //ENTRADA
+    const valor1 = Number(prompt(`Informe um dos números que você pretende fazer a operação.`));
+    const operacao = prompt(`Informe a operação que deseja realizar no programa(adição (+), subtração(-), multiplicação(*) divisão (/))`).toLowerCase().trim();
+    const valor2 = Number(prompt(`Informe o outro número que deseja realizar a operação`));
+    //PROCESSAMENTO
+    let resultado = "";
+    let paridadeDoResultado = "";
+    let eNumero = true;
+    let positivoOuNegativo = "";
+    let eInteiro = "";
+    let resultadoEscrito = "";
+    // Parte das operações
+    if (operacao === "adição" || operacao === "+") {
+        resultado = valor1 + valor2;
+        resultadoEscrito = `O resultado para a soma é ${resultado}`;
+    } else if (operacao === "subtração" || operacao === "-") {
+        resultado = valor1 - valor2;
+        resultadoEscrito = `O resultado da sua subtração é ${resultado}`;
+    } else if (operacao === `multiplicação` || operacao === `*`) {
+        resultado = valor1 * valor2;
+        resultadoEscrito = `O resultado da sua multiplicação é ${resultado}`;
+    } else if (operacao === `divisão` || operacao === `/`) {
+        if (valor2 == 0) {
+            resultadoEscrito = "Divisão por zero, valor indefinido ou Infinito. ";
+            eNumero = false;
+        } else {
+            resultado = valor1 / valor2;
+            resultadoEscrito = `O resultado da sua divisão é ${resultado}`;
+        }
+    } else {
+        resultadoEscrito = `Valores ou operação inválidas, por favor, reinincie.`
+        eNumero = false;
+    }
+    //Parte do Par ou Impar
+    if (eNumero === true && resultado % 2 === 0) {
+        paridadeDoResultado = ` este é um número par`;
+    } else if (eNumero === true) {
+        paridadeDoResultado = ` este é um número ímpar`;
+    } else {
+        paridadeDoResultado = "vazio";
+    }
+    // Parte se é negativo ou positivo, para isso, tomei zero como positivo.
+    if (resultado >= 0 && eNumero === true) {
+        positivoOuNegativo = `o número é positivo`;
+    } else if (eNumero === true) {
+        positivoOuNegativo = `o número é negativo`
+    } else {
+        positivoOuNegativo = "vazio";
+    }
+    // Parte do inteiro, o comando "Number.IsInteger()" verifica se o número entre parenteses é inteiro e retorna true ou false;
+    if (Math.round(resultado) === resultado && eNumero === true) {
+        eInteiro = `o número é inteiro.`;
+    } else if (eNumero === true) {
+        eInteiro = `o número é decimal.`;
+    } else {
+        eInteiro = "vazio";
+    }
+    //SAÍDA
+    if (eNumero === true) {
+    alert(`${resultadoEscrito}, ${paridadeDoResultado}, ${positivoOuNegativo} e ${eInteiro}`);
+    } else {
+        alert(resultadoEscrito);
+    }
+</script>

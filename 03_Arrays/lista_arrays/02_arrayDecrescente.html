@@ -1,0 +1,64 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: ARRAY EM ORDEM DECRESCENTE
+    Peça para um usuário inserir três números. Crie um array com os três números, colocando-os em ordem decrescente. Para ordenar, NÃO use o método reverse();
+    Retorne os elementos do array, separando-os por hífen (n1 - n2 - n3).
+    */
+
+    //ENTRADA
+    const num1 = parseFloat(prompt(`Informe um primeiro número qualquer: `));
+    const num2 = parseFloat(prompt(`Informe um segundo número qualquer: `));
+    const num3 = parseFloat(prompt(`Informe um terceiro número qualquer: `));
+    //PROCESSAMENTO
+    const lista = [];
+    let caso = "";
+    /*
+    Dividi em 6 casos para poder usar switch case com uma string, porque são poucos casos, sendo cada letra um caso: 
+    a: num1, num2, num3
+    b: num1, num3, num2 
+    c: num2, num1, num3
+    d: num2, num3, num1
+    e: num3, num1, num2
+    f: num3, num2, num1
+    */
+    (num1 > num2 && num2 > num1 )? caso = "a" : (num1 > num3 && num3 > num2)? caso = "b" : (num2 > num1 && num1 > num3)? caso = "c" : (num2 > num3 && num3 > num1)? caso = "d" : (num3 > num1 && num1 > num2)? caso = "e" : caso = "f";
+    switch (caso) {
+        case "a":
+            lista.push(num1);
+            lista.push(num2);
+            lista.push(num3);
+            break;
+        case "b":
+            lista.push(num1);
+            lista.push(num3);
+            lista.push(num2);
+            break;
+        case "c":
+            lista.push(num2);
+            lista.push(num1);
+            lista.push(num3);
+            break;
+        case "d":
+            lista.push(num2);
+            lista.push(num3);
+            lista.push(num1);
+            break;
+        case "e":
+            lista.push(num3);
+            lista.push(num1);
+            lista.push(num2);
+            break;
+        default:
+            lista.push(num3);
+            lista.push(num2);
+            lista.push(num1);
+            break;
+    }
+    // SAÍDA
+      if ((num1 > 0 || num1<0) && (num2 > 0 || num2<0) && (num3 > 0 || num3 < 0)) {
+        alert(`Aqui estão os números em ordem decrescente: ${lista.join(" - ")}.`)
+    } else {
+        alert("INFORME NÚMEROS VÁLIDOS!!");
+    }
+</script>

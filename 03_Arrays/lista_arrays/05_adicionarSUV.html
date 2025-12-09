@@ -1,0 +1,25 @@
+<meta charset="UTF-8" />
+<script>
+  /*
+    PROBLEMA: ADICIONAR SUV
+    Crie os seguintes arrays:
+    let carrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+    Pergunte ao usuário qual carro deseja ADICIONAR na lista.
+    Apresente a lista antiga de SUVs e a nova lista, após a adição do veículo solicitado.
+    */
+
+  //ENTRADA
+  const novoCarro = prompt(
+    `Informe um carro que deseja adicionar a lista: `
+  ).trim();
+  //PROCESSAMENTO
+  const carrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+  const antigoCarrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+  carrosSUV.push(novoCarro);
+  //SAÍDA
+  alert(
+    `A antiga lista de carro era: ${antigoCarrosSUV.join(
+      ", "
+    )}. Enquanto a nova lista, com o carro adicionado é ${carrosSUV.join(", ")}`
+  );
+</script>

@@ -1,0 +1,39 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: IMPRIMIR NÚMEROS
+    Faça um programa que pergunte ao usuário um número inicial e um número final. Verifique se o número inicial é menor que o número final e apresente na tela os números ímpares e os números pares que estão entre os dois números. Se o número inicial for maior ou igual ao número final, apresente mensagem de erro para o usuário, informando a regra para o número inicial e número final.
+    */
+
+    //ENTRADA
+    const listaImpar = [];
+    const listaPar = [];
+    let numInicio = parseInt(prompt(`Informe um número natural: `));
+    
+    while (isNaN(numInicio) || numInicio < 0 ){
+        alert(`INFORME UM NÚMERO VÁLIDO!!!`);
+        numInicio = parseInt(prompt(`Informe um número natural válido: `));    
+    }
+    let numFinal = parseInt(prompt(`Informe um número natural: `));
+     while (isNaN(numFinal)|| numFinal < 0 ){
+        alert(`INFORME UM NÚMERO VÁLIDO!!!`);
+        numFinal = parseInt(prompt(`Informe um número natural válido: `));    
+    }
+    
+    //PROCESSAMENTO
+    if (numInicio < numFinal) {
+        for (let i = numInicio + 1; i < numFinal; i++) {
+           if (i%2 == 1) {
+            listaImpar.push(i);
+           } else {
+            listaPar.push(i);
+           }
+        }
+        alert(`Todos os números ímpares, entre ${numInicio} e ${numFinal} são: ${listaImpar.join(", ")}. \n E todos os números pares entre ${numInicio} e ${numFinal} são: ${listaPar.join(", ")}.`);
+    } else {
+        alert(`ERRO NO CÓDIGO! O PRIMEIRO NÚMERO INFORMADO DEVE SER MENOR QUE O SEGUNDO NÚMERO INFORMADO!`);
+    }
+    
+    //SAÍDA
+
+</script>

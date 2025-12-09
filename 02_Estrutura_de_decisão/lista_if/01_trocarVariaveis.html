@@ -1,0 +1,17 @@
+<script>
+    /*
+    //PROBLEMA: TROCAR VARIÁVEIS
+    Faça um script que pede dois inteiros e armazene eles em duas variáveis.
+    Em seguida, troque o valor das variáveis, invertendo e exibindo o antes e o depois em uma janela de alert.
+    */
+
+    //ENTRADA
+    let num1 = Number(prompt(`Informe um número inteiro qualquer`));
+    let num2 = Number(prompt(`Informe outro número inteiro qualquer`));
+    //PROCESSAMENTO
+    const numDeApoio = num1;
+    num1 = num2;
+    num2 = numDeApoio;
+    //SAÍDA
+    alert(`Os números se tornaram ${num1} e ${num2}`);
+</script>

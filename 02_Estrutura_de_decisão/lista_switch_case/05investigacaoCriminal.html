@@ -1,0 +1,97 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: INVESTIGAÇÃO CRIMINAL
+    Faça um script que faça 5 perguntas para uma pessoa sobre um crime. As perguntas são:
+    - "Telefonou para a vítima?"
+    - "Esteve no local do crime?"
+    - "Mora perto da vítima?"
+    - "Devia para a vítima?"
+    - "Já trabalhou com a vítima?"
+    O script deve no final emitir uma classificação sobre a participação da pessoa no crime. Se a pessoa responder positivamente a 2 questões ela deve ser classificada como "Suspeita", entre 3 e 4 como "Cúmplice" e 5 como "Assassino". Caso contrário, ele será classificado como "Inocente".
+    */
+
+    //ENTRADA
+    const vitimaTelefone = prompt(`Telefonou para a vítima?(Responda somente sim ou não)`).toLowerCase().trim();
+    const vitimaLocal = prompt(`Esteve no local do crime?`).toLowerCase().trim();
+    const vitimaPerto = prompt(`Mora perto da vítima?`).toLowerCase().trim();
+    const vitimaDevedor = prompt(`Devia para a vítima?`).toLowerCase().trim();
+    const vitimaTrabalho = prompt(`Já trabalhou com a vítima?`).toLowerCase().trim();
+    //PROCESSAMENTO
+    let contadorDeSuspeita = 0;
+    let mensagem = "Você é ";
+    switch (vitimaTelefone) {
+        case `sim`:
+            contadorDeSuspeita++;
+            break;
+        case `não`:
+            break;
+        default:
+            contadorDeSuspeita = NaN;
+            break;
+    }
+
+    switch (vitimaLocal) {
+        case `sim`:
+            contadorDeSuspeita++;
+            break;
+        case `não`:
+            break;
+        default:
+            contadorDeSuspeita = NaN;
+            break;
+    }
+
+    switch (vitimaPerto) {
+        case `sim`:
+            contadorDeSuspeita++;
+            break;
+        case `não`:
+            break;
+        default:
+            contadorDeSuspeita = NaN;
+            break;
+    }
+
+    switch (vitimaDevedor) {
+        case `sim`:
+            contadorDeSuspeita++;
+            break;
+        case `não`:
+            break;
+        default:
+            contadorDeSuspeita = NaN;
+            break;
+    }
+    switch (vitimaTrabalho) {
+        case `sim`:
+            contadorDeSuspeita++;
+            break;
+        case `não`:
+            break;
+        default:
+            contadorDeSuspeita = NaN;
+            break;
+    }
+    switch (contadorDeSuspeita) {
+        case 0:
+        case 1:
+            mensagem += "Inocente.";
+            break;
+        case 2:
+            mensagem += "Suspeito.";
+            break;
+        case 3:
+        case 4:
+            mensagem += "Cúmplice.";
+            break;
+        case 5:
+            mensagem += "o assasino.";
+            break;
+        default:
+            mensagem = "Insira um valor válido!!!";
+            break;
+    }
+    //SAÍDA
+    alert(mensagem);
+</script>

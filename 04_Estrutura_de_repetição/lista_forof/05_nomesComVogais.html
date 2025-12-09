@@ -1,0 +1,19 @@
+<meta charset="UTF-8">
+<script>
+    //PROBLEMA
+    //Considere a lista de nomes abaixo:
+    // let listaDeNomes = ["Amanda", "Eduardo", "Fábio", "Evelin", "César", "José", "Ivo", "Eva", "Otávio", "Inez", "Osmar", "Ulisses"];
+    //Identifique os nomes que começam com qualquer vogal (A, E, I, O, U) e apresente os nomes em ordem alfabética.
+    //ENTRADA
+    let listaDeNomes = ["Amanda", "Eduardo", "Fábio", "Evelin", "César", "José", "Ivo", "Eva", "Otávio", "Inez", "Osmar", "Ulisses"];
+    let nomesQueComecaVogal = [];
+    //PROCESSAMENTO
+    for (const nome of listaDeNomes) {
+        if (nome.toUpperCase().startsWith("A") || nome.toUpperCase().startsWith("E") || nome.toUpperCase().startsWith("I")|| nome.toUpperCase().startsWith("O") || nome.toUpperCase().startsWith("U")) {
+        nomesQueComecaVogal.push(nome);
+       }
+    }
+    nomesQueComecaVogal.sort(); 
+    //SAÍDA
+    alert(`A lista de nomes que começam com vogal em ordem alfabética: ${nomesQueComecaVogal.join(", ")}.`);
+</script>

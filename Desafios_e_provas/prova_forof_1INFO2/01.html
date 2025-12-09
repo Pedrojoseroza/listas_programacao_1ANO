@@ -1,0 +1,23 @@
+<script>
+    /*
+    Alunos Aprovados
+Você possui um array de notas de alunos: [8.5, 3.7, 6.9, 7.0, 5.2].
+Peça para o usuário adicionar uma nova nota. Depois, usando for...of, conte quantos alunos foram aprovados, considerando que a nota de corte estabelecida foi 6.0.
+Exiba o número total de alunos aprovados.
+    */
+    const listaDeNotas = [8.5, 3.7, 6.9, 7.0, 5.2];
+    let notaUsuario = parseFloat(prompt(`Informe uma nova nota para ser adicionada a lista: `));
+    while (isNaN(notaUsuario)|| notaUsuario < 0 || notaUsuario > 10) {
+        alert(`INFORME UMA NOTA VÁLIDA!`);
+        notaUsuario = parseFloat(prompt(`Informe uma nova nota para ser adicionada a lista: `));
+    }
+    listaDeNotas.push(notaUsuario);
+    let alunosAprovados = 0;
+    for (const nota of listaDeNotas) {
+        if (nota > 6.0) {
+            alunosAprovados++;
+        }
+    }
+    //SAÍDA
+    alert(`Ao todo, temos ${alunosAprovados} alunos aprovados.`);
+</script>

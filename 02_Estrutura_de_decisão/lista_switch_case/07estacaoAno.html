@@ -1,0 +1,83 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: ESTAÇÃO DO ANO
+    Faça um script que pergunte para a pessoa em qual hemisfério ela está e qual o mês atual.
+    De acordo com as respostas, informe qual a estação do ano correspondente.
+    */
+
+    //ENTRADA
+    const hemisferio = prompt(`Informe em qual hémisfério você está:((S)ul ou (N)orte.)`).toUpperCase().trim();
+    const mes = Number(prompt(`Informe o mês que você está:(em números)`));
+    //PROCESSAMENTO
+    let mensagem = `Estás `
+    switch (mes > 0 && mes < 13 && Number.isInteger(mes)) {
+        case true:
+        switch (hemisferio) {
+        case "S":
+            switch (mes) {
+                case 1:
+                case 2:
+                case 3:
+                    mensagem += `no Verão.`;
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    mensagem += `no Outuno.`;
+                    break;
+                case 7:
+                case 8:
+                case 9:
+                    mensagem += `no Inverno.`;
+                    break;
+                case 10:
+                case 11:
+                case 12:
+                    mensagem += `na Primavera.`;
+                    break;
+                default:
+                    mensagem = "Informe valores válidos!!"
+                    break;
+            }
+            break;
+        case "N":
+            switch (mes) {
+                case 1:
+                case 2:
+                case 3:
+                    mensagem += `no Inverno.`;
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    mensagem += `na Primavera.`;
+                    break;
+                case 7:
+                case 8:
+                case 9:
+                    mensagem += `no Verão.`;
+                    break;
+                case 10:
+                case 11:
+                case 12:
+                    mensagem += `no Outuno.`;
+                default:
+                    mensagem = "Informe valores válidos!!";
+                    break;
+            }
+            break;
+        default:
+            mensagem = "Informe valores válidos!!";
+            break;
+    }    
+            break;
+    
+        default:
+        mensagem = `Informe um mês válido!!!`;
+        break;
+    }
+    
+    //SAÍDA
+    alert(mensagem);
+</script>

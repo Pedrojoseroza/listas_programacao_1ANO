@@ -1,0 +1,29 @@
+<meta charset="UTF-8">
+<script>
+    //PROBLEMA
+    //Considere a lista de números abaixo:
+    // let listaDeNumeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    //Separe os números pares e os números ímpares em listas distintas e apresente as listas de forma crescente e forma descrescente.
+    //ENTRADA
+     let listaDeNumeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+     const par = [];
+     const impar = [];
+    //PROCESSAMENTO
+    for (const numero of listaDeNumeros) {
+        if (numero % 2 === 0) {
+            par.push(numero);         
+        } else {
+            impar.push(numero);
+        }
+    }
+    par.sort((a,b) => a-b);
+    alert(`A lista de números pares em ordem crescente é: ${par.join(`, `)}.`);
+    par.sort((a,b) => b - a);
+    alert(`A lista de números pares em ordem decrescente é: ${par.join(`, `)}.`);
+    impar.sort((a,b) => a-b);
+    alert(`A lista de número ímpares em ordem crescente é: ${impar.join(`, `)}.`);
+    impar.sort((a,b) => b-a);
+    alert(`A lista de número ímpares em ordem decrescente é: ${impar.join(`, `)}.`);
+    //SAÍDA
+
+</script>

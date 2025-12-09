@@ -1,0 +1,68 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: REPRESENTANTE DE SALA
+    Peça para o programa perguntar ao professor regente o nome dos três candidatos a representante da sala.
+    Peça também para o programa perguntar ao professor regente a quantidade de alunos votantes.
+    Desenvolva um programa que armazene o voto de cada aluno da sala e apresente o resultado da votação, com o quantitativo de votos e também a porcentagem de votos de cada candidato a representante de sala.
+    */
+
+    //ENTRADA  
+    const listaRepre = [];
+    for (let i = 1; i <= 3; i++) {
+        let repre = prompt(`Informe o nome do candidato ${i} para representante: `).trimLeft().trimRight().toUpperCase();
+        while(!isNaN(repre)){
+            alert(`O nome do representante não pode ser um número!`);
+            repre = prompt(`Informe o nome do candidato ${i} para representante: `).trimLeft().trimRight().toUpperCase();
+        }
+        listaRepre.push(repre);
+    }
+    const listaVotos = [0, 0, 0] //Todo representante tem,inicialmente, 0 votos
+    let quantAlunos = parseInt(prompt(`Informe a quantidade de alunos votantes na sala: `));
+    while (isNaN(quantAlunos) || quantAlunos < 3 ) {
+        alert(`INFORME UMA QUANTIDADE DE ALUNOS VOTANTES VÁLIDA!`);
+        quantAlunos = parseInt(prompt(`Informe a quantidade de alunos votantes na sala: `));    
+    }
+    //PROCESSAMENTO
+    for (let i = 1; i <= quantAlunos; i++) {
+       let votoAluno = prompt(`Em qual dos candidatos abaixo você vota para representante\n1-${listaRepre[0]}\n2-${listaRepre[1]}\n3-${listaRepre[2]}.`)
+       
+       while(votoAluno != 1 && votoAluno != 2 && votoAluno != 3) {
+            alert(`INFORME UM CANDIDATO VÁLIDO!`);
+             votoAluno = prompt(`Em qual dos candidatos abaixo você vota para representante\n1-${listaRepre[0]}\n2-${listaRepre[1]}\n3-${listaRepre[2]}.`)
+        };
+       if (votoAluno == 1) {
+        listaVotos[0]++;
+        } else if (votoAluno == 2) {
+        listaVotos[1]++;
+    } else {
+        listaVotos[2]++;
+        
+       } 
+    }
+    let quantCampeaoVotos = 0;
+    let listaCampeao = []; // Para caso de empate, essa variável armazenará quantos alunos posusem a maior quantidade de votos, isto é, quantos "ganharam" ou empataram no caso.
+    for (let i = 0; i < 3; i++) {
+        if (quantCampeaoVotos < listaVotos[i]) {
+            quantCampeaoVotos = listaVotos[i]
+        }
+    }
+    for (let i = 0; i < listaRepre.length; i++) {
+        if (quantCampeaoVotos == listaVotos[i]) {
+            listaCampeao.push(i);
+            
+        }
+    }
+   let message = `Com ${quantAlunos} votos na sala: 
+   o aluno ${listaRepre[0]}, recebeu ${(listaVotos[0] / quantAlunos * 100).toFixed(2)}% dos votos \n
+   o aluno ${listaRepre[1]}, recebeu ${(listaVotos[1] / quantAlunos * 100).toFixed(2)}% dos votos \n
+   o aluno ${listaRepre[2]}, recebeu ${(listaVotos[2] / quantAlunos *100).toFixed(2)}% dos votos \n`
+    //SAÍDA
+   if (listaCampeao.length == 1) {
+    alert(message  + `Mas o representante eleito, é ${listaRepre[listaCampeao[0]]}!`);
+   } else if (listaCampeao.length == 2) {
+        alert(message + `Mas nos tivemos um empate na eleição! Entre o candidato ${listaRepre[listaCampeao[0]]} e o candidato ${listaRepre[listaCampeao[1]]}.`);
+   } else {
+    alert(message + `Inacreditavelmente, tivemos um empate triplo entre os candidatos!!!`);
+   }
+</script>

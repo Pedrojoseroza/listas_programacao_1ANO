@@ -1,0 +1,57 @@
+<script>
+    /*
+    PROBLEMA: NÚMERO DE CENTENAS, DEZENAS E UNIDADES
+    Faça um script que leia um número inteiro menor que 1000 e imprima a quantidade de centenas, dezenas e unidades do mesmo.
+    Observando os termos no plural a colocação do "e", da vírgula entre outros.
+    
+    Exemplo:
+    326 = 3 centenas, 2 dezenas e 6 unidades
+    12 = 1 dezena e 2 unidades
+    Testar com: 326, 300, 100, 320, 310, 305, 301, 101, 311, 111, 25, 20, 10, 21, 11, 1, 7 e 16
+    */
+
+    //ENTRADA
+    const numero = Number(prompt(`Informe um número menor que 1000: `));
+    //PROCESSAMENTO
+    const unidades = numero % 10;
+    const dezenas = (numero % 100 - unidades) / 10;
+    const centenas = (numero - (numero % 100)) / 100;
+    let mensagem = `${numero} = `;
+    if (numero > 0 && numero < 1000) {
+        if (centenas > 0) {
+            mensagem += `${centenas} centena`
+            if (centenas > 1) {
+                mensagem += `s`;
+            }
+            if (dezenas > 0 && unidades > 0) {
+                mensagem += `, `;
+            } else if (dezenas > 0 || unidades > 0) {
+                mensagem += ` e `;
+            } else {
+                mensagem += ".";
+            }
+        }
+        if (dezenas > 0) {
+            mensagem += `${dezenas} dezena`;
+            if (dezenas > 1) {
+                mensagem += `s`;
+            }
+            if (unidades > 0) {
+                mensagem += ` e `;
+            } else {
+                mensagem += `.`;
+            }
+        }
+        if (unidades > 0) {
+                mensagem += `${unidades} unidade`;
+                if (unidades > 1) {
+                    mensagem += `s`;
+                }
+                mensagem += ".";
+            }
+    } else {
+        mensagem = `Valor invalido, insira outro valor inferior a mil.`
+    }
+    //SAÍDA
+    alert(mensagem);
+</script>

@@ -1,0 +1,20 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: DADOS DO CARRO
+    Crie um objeto chamado carro com as propriedades marca, modelo e ano, e crie um método que retorne a marca, modelo e ano do carro em formato string.
+    */
+    
+    //ENTRADA
+    //PROCESSAMENTO
+    const carro = {
+    marca: "Volkswagen",
+        modelo: "Taos",
+        ano: 2025,
+        carroEmString() {
+            return `A marca do carro é: ${this.marca}\nO modelo do carro é: ${this.modelo}\nO ano do carro é: ${this.ano}.`
+        }
+    }
+    //SAÍDA
+    alert(carro.carroEmString());
+</script>

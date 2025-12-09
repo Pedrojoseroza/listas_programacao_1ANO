@@ -1,0 +1,110 @@
+<meta charset="UTF-8" />
+<script>
+  /*
+      PROBLEMA: LOJA DE VEÍCULOS
+      Crie os seguintes arrays:
+      let carrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+      let cassosSedan = ["Civic", "Corolla", "Arizzo", "Fusion"];
+      let carrosHatch = ["308", "Focus", "i30"];
+      
+      Peça para o usuário informar mais três veículos para serem inseridos na lista. Para inserir na lista correta, peça também para o usuário identificar o tipo de veículo que deseja inserir, se é SUV, Sedan ou Hatch.
+      
+      Apresente a lista final de cada tipo de veículo.
+      */
+
+  //ENTRADA
+  let carrosSUV = ["Tiggo", "Sportage", "Tucson", "EcoSport"];
+  let carrosSedan = ["Civic", "Corolla", "Arizzo", "Fusion"];
+  let carrosHatch = ["308", "Focus", "i30"];
+  const carro1 = prompt(
+    `Informe um carro que deseja adicionar na lista: `
+  ).trim();
+  const type1 = prompt(
+    `Informe em qual lista de veículo deseja inserir o veículo (1-SUV,2-Sedan ou 3-Hatch):`
+  )
+    .trim()
+    .toUpperCase();
+  const carro2 = prompt(
+    `Informe um outro carro que deseja adicionar na lista: `
+  ).trim();
+  const type2 = prompt(
+    `Informe em qual lista de veículo deseja inserir o veículo(1-SUV,2-Sedan ou 3-Hatch):`
+  )
+    .trim()
+    .toUpperCase();
+  const carro3 = prompt(
+    `Informe mais um carro que deseja adicionar na lista: `
+  ).trim();
+  const type3 = prompt(
+    `Informe em qual lista de veículo deseja inserir o veículo (1-SUV,2-Sedan ou 3-Hatch):`
+  )
+    .trim()
+    .toUpperCase();
+  //PROCESSAMENTO
+  let tipoVálido = true;
+  switch (type1) {
+    case "SUV":
+    case "1":
+      carrosSUV.push(carro1);
+      break;
+    case "SEDAN":
+    case "2":
+      carrosSedan.push(carro1);
+      break;
+    case "HATCH":
+    case "3":
+      carrosHatch.push(carro1);
+      break;
+    default:
+      tipoVálido = false;
+      break;
+  }
+  switch (type2) {
+    case "SUV":
+    case "1":
+      carrosSUV.push(carro2);
+      break;
+    case "SEDAN":
+    case "2":
+      carrosSedan.push(carro2);
+      break;
+    case "HATCH":
+    case "3":
+      carrosHatch.push(carro2);
+      break;
+    default:
+      tipoVálido = false;
+      break;
+  }
+  switch (type3) {
+    case "SUV":
+    case "1":
+      carrosSUV.push(carro3);
+      break;
+    case "SEDAN":
+    case "2":
+      carrosSedan.push(carro3);
+      break;
+    case "HATCH":
+    case "3":
+      carrosHatch.push(carro3);
+      break;
+    default:
+      tipoVálido = false;
+      break;
+  }
+  //SAÍDA
+  if (tipoVálido) {
+    alert(
+      `A lista de carros SUV atualizada é: ${carrosSUV.join(
+        ", "
+      )}.\n A lista de carros Sedan atualizada é: ${carrosSedan.join(
+        ", "
+      )} \n Por fim, a lista de carros Hatch atualizadas é: ${carrosHatch.join(
+        ", "
+      )}.`
+    );
+  } else {
+    alert("INFORME SOMENTE TIPOS VÁLIDOS!!!!");
+  }
+</script>

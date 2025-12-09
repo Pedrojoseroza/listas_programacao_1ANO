@@ -1,0 +1,17 @@
+<script>
+    //PROBLEMA
+    /*
+    Considere a seguinte lista de médias dos alunos de uma turma
+    let notasProgramacaoI = [4, 3, 5, 10, 9, 2, 7, 10, 8, 7, 6, 1, 5, 2, 3];
+    Apresente a maior média e apresente também a menor média.
+    Calcule também a média das notas da turma.
+    */
+   
+   //ENTRADA
+   let notasProgramacaoI = [4, 3, 5, 10, 9, 2, 7, 10, 8, 7, 6, 1, 5, 2, 3]; 
+   notasProgramacaoI = notasProgramacaoI.sort((a,b) => a-b);
+   //PROCESSAMENTO
+   const media = (notasProgramacaoI.reduce((soma, nota) => { return soma + nota}, 0))/ notasProgramacaoI.length; // 0 É o valor inicial para o acumulador 
+    //SAÍDA
+    alert(`A maior média dos alunos é: ${notasProgramacaoI[notasProgramacaoI.length - 1]}, enquanto a menor média é ${notasProgramacaoI[0]}. Já a média da turma é: ${media.toFixed(2)}.`);
+</script>

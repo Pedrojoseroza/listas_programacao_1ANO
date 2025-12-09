@@ -1,0 +1,132 @@
+<script>
+
+let nomeProdutos = ["Arroz", "Feijão", "Açúcar", "Sal"];
+let quantidades = [50, 30, 20, 15];
+let precos = [3.50, 8.00, 4.50, 2.00];
+
+//validacao
+function validarNumero(mensagem) {
+    let valor = Number(prompt(mensagem));
+
+    while (isNaN(valor) || valor < 0) {
+        valor = Number(prompt("Valor inválido! " + mensagem));
+    }
+    return valor;
+}
+
+//adicionar produto
+function adicionarProduto() {
+    let nome = prompt("Digite o nome do produto:");
+    let quantidade = validarNumero("Digite a quantidade:");
+    let preco = validarNumero("Digite o preço:");
+
+    nomeProdutos.push(nome);
+    quantidades.push(quantidade);
+    precos.push(preco);
+
+    alert("Produto adicionado com sucesso!");
+}
+
+//remover produto
+function removerProduto() {
+    let nome = prompt("Digite o nome do produto que deseja remover:");
+    let indice = nomeProdutos.indexOf(nome);
+
+    if (indice === -1) {
+        alert("Produto não encontrado.");
+    } else {
+        nomeProdutos.splice(indice, 1);
+        quantidades.splice(indice, 1);
+        precos.splice(indice, 1);
+        alert("Produto removido!");
+    }
+}
+
+//listar por faixa de preco
+function listarPorFaixa() {
+    let baratos = [];
+    let medios = [];
+    let caros = [];
+
+    for (let i = 0; i < nomeProdutos.length; i++) {
+        if (precos[i] < 50) {
+            baratos.push(nomeProdutos[i]);
+        } else if (precos[i] <= 150) {
+            medios.push(nomeProdutos[i]);
+        } else {
+            caros.push(nomeProdutos[i]);
+        }
+    }
+
+    alert(
+        "Produtos Baratos (< R$ 50): " + baratos.join(", ") +
+        "\nProdutos Médios (R$ 50 a R$ 150): " + medios.join(", ") +
+        "\nProdutos Caros (> R$ 150): " + caros.join(", ")
+    );
+}
+
+//estoque baixo
+function estoqueBaixo() {
+    let alerta = [];
+
+    for (let i = 0; i < quantidades.length; i++) {
+        if (quantidades[i] <= 5) {
+            alerta.push(nomeProdutos[i] + " (Quantidade: " + quantidades[i] + ")");
+        }
+    }
+
+    if (alerta.length === 0) {
+        alert("Nenhum produto com estoque baixo.");
+    } else {
+        alert("Produtos com estoque baixo:\n" + alerta.join("\n"));
+    }
+}
+
+//menu
+function menu() {
+    let opcao = 0;
+
+    while (opcao !== 6) {
+        opcao = Number(prompt(
+            "SISTEMA DE ESTOQUE\n" +
+            "1 - Adicionar produto\n" +
+            "2 - Remover produto\n" +
+            "3 - Listar produtos por faixa de preço\n" +
+            "4 - Verificar estoque baixo\n" +
+            "5 - Mostrar todos os produtos\n" +
+            "6 - Sair"
+        ));
+
+        if (opcao === 1) {
+            adicionarProduto();
+
+        } else if (opcao === 2) {
+            removerProduto();
+
+        } else if (opcao === 3) {
+            listarPorFaixa();
+
+        } else if (opcao === 4) {
+            estoqueBaixo();
+
+        } else if (opcao === 5) {
+            let lista = "";
+            for (let i = 0; i < nomeProdutos.length; i++) {
+                lista += `${nomeProdutos[i]} - Quantidade: ${quantidades[i]} - R$ ${precos[i].toFixed(2)}\n`;
+            }
+            alert(lista);
+
+        } else if (opcao === 6) {
+            alert("Encerrando sistema...");
+ 
+        } else {
+            alert("Opção inválida!");
+        }
+    }
+}
+
+//iniciar o sistema
+menu();
+
+
+</script>

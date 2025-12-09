@@ -1,0 +1,30 @@
+<meta charset="UTF-8" />
+<script>
+  /*
+  PROBLEMA: IDADE HUMANA
+  É sabido que os caẽs amadurecem mais rapidamente do que os seres humanos (na verdade, alguns seres humanos parecem nunca amadurecer).
+  Calcule a idade do seu cão, baseada nos seguintes fatores:
+  - cães de porte pequeno: fator 5
+  - cães de porte médio: fator 6
+  - cães grandes: fator 7.
+  */
+  //ENTRADA
+  let idade = Number(prompt(`Informe a idade, em anos, do seu cachorro.`));
+  const porteCao = prompt(`Informe o porte do seu cachorro (P-pequeno, M-médio e G-grande).`).toUpperCase().trim();
+  //PROCESSAMENTO
+  let mensagem = ``;
+  if (porteCao == "P" || porteCao == "M" || porteCao == "G") {
+    if (porteCao == "P") {
+      idade = idade * 5;
+    } else if (porteCao == "M") {
+      idade = idade * 6;
+    } else {
+      idade = idade * 7;
+    }
+    mensagem = `A idade do seu cachorro, em anos humanos, é de ${idade}`;
+  } else {
+    mensagem = `Porte inválido do cachorro, por favor, reinicie.`;
+  }
+  //SAÍDA
+  alert(mensagem);
+</script>

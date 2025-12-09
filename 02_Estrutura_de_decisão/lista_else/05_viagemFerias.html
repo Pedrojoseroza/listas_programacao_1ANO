@@ -1,0 +1,32 @@
+<meta charset="UTF-8" />
+<script>
+    /*
+    PROBLEMA: PERÍODO DE VIAGEM
+    Faça um script que pergunte ao usuário qual a distância da viagem, em quilômetros. Peça também para o usuário informar quantos quilômetros pretende viajar por dia. Calcule quantos dias serão necessários para realizar a viagem. Considere o seguinte cenário:
+
+    - Se a viagem demorar até três dias (inclusive), poderá ser realizada em "Qualquer Período";
+    - Se a viagem demorar até 10 dias (inclusive), poderá ser realizada nas "Férias de Julho";
+    - Se a viagem demorar até 20 dias (inclusive), poderá ser realizada nas "Férias de Verão";
+    - Se a viagem demorar mais de 20 dias, indique que o usuário "Deverá Trabalhar Remoto". Apresente o resultado correspondente com os dias de duração da viagem.
+    */
+
+    //ENTRADA
+    const distancia = Number(prompt(`Informe quantos quilômetros de distância você irá viajar: `));
+    const quilometroPDia = Number(prompt(`Informe quantos quilômetros você viajará por dia: `));
+    //PROCESSAMENTO
+    const dias = Math.round(distancia / quilometroPDia);
+    let mensagem = `Você irá levar ${dias} dias para chegar em seu destino, `;
+    if (dias <= 3) {
+        mensagem += "pode viajar em qualquer período.";
+    } else if (dias <= 10) {
+        mensagem += "pode viajar nas férias de Julho.";
+    } else if (dias <= 20) {
+        mensagem += "pode viajar nas férias de Verão.";
+    } else if (dias > 20) {
+        mensagem += "por isso você deverá trabalhar remoto.";
+    } else {
+        mensagem = "Valores inválidos.";
+    }
+    //SAÍDA
+    alert(mensagem);
+</script>

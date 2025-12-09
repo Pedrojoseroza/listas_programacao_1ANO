@@ -1,0 +1,21 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: DADOS DO LIVRO
+    Crie um objeto chamado livro com as propriedades titulo, autor e numeroDePaginas, e crie um método que retorne o livro em formato string.
+    */
+    
+    //ENTRADA
+    const livro = {
+        titulo: "Divergente", 
+        autor: "Veronica Roth",
+        numeroDePaginas: 502
+        , infoLivro(){
+            return `O livro ${this.titulo}, do autor(a) ${this.autor}, possui ${this.numeroDePaginas} páginas. 
+            `
+        }
+    }
+    //PROCESSAMENTO
+    //SAÍDA
+    alert(livro.infoLivro());
+</script>

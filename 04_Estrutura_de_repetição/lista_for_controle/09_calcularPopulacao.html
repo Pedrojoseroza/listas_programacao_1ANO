@@ -1,0 +1,20 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: CALCULAR POPULAÇÃO
+    Considere que a população de uma cidade seja de 50000 habitantes, crescendo 1,5% ao ano. Apresente em tela a população prevista para um prazo de 5 anos e um prazo de 10 anos. Apresente os dados em tela.
+    */
+
+    //ENTRADA
+    const registroPopulacao = [];
+    let populacao = 50000;
+    //PROCESSAMENTO
+    for (let i = 2; i <= 10; i++) {
+       populacao = populacao + (populacao * 0.015);
+       if (i == 5 || i == 10) {
+            registroPopulacao.push(populacao);
+       }
+    }
+    //SAÍDA
+    alert(`Após 5 anos, a população é de ${Math.round(registroPopulacao[0])} habitantes, mas após 10 anos a população é de ${Math.round(registroPopulacao[1])} habitantes.`);
+</script>

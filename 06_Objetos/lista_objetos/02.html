@@ -1,0 +1,19 @@
+<meta charset="UTF-8">
+<script>
+    /*
+    PROBLEMA: NOME COMPLETO DA PESSOA
+    Crie um objeto chamado pessoa com as propriedades nome e sobrenome, e crie um método que retorne o nome completo da pessoa.
+    */
+    
+    //ENTRADA
+    const pessoa = {
+        nome: "Ester",
+        sobrenome: "de Souza Viana",
+        nomeCompleto(){
+            return this.nome + " " + this.sobrenome;
+        }
+    }
+    //PROCESSAMENTO
+    //SAÍDA
+    alert(`O nome completo computado é: ${pessoa.nomeCompleto()}.`);
+</script>

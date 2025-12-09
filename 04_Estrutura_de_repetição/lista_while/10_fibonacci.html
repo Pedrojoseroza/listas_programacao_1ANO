@@ -1,0 +1,24 @@
+<script>
+    //Problema: Fibonacci
+    /*
+    Pergunte ao usuário quantos números da sequência de Fibonacci deseja obter, usando a estrutura de repetição while.
+    */
+
+   //ENTRADA
+   const listaFibonacci = [0,1];
+   const quantiSequenciaFibonacci = parseInt(prompt(`Informe quantos números da sequência de Fibonacci você deseja: `));
+       while (isNaN(quantiSequenciaFibonacci)|| quantiSequenciaFibonacci<1) {
+           alert(`INFORME UMA QUANTIDADE VÁLIDA!`);
+           quantiSequenciaFibonacci = parseInt(prompt(`Informe quantos números da sequência de Fibonacci você deseja(Precisa ser pelo menos 1): `));
+        }
+        
+        //PROCESSAMENTO
+        let indice = 0;
+     while (listaFibonacci.length < quantiSequenciaFibonacci) {
+         let valor = listaFibonacci[indice] + listaFibonacci[indice+1]
+         indice++;
+         listaFibonacci.push(valor);
+     }
+    //SAÍDA
+    alert(listaFibonacci.join(" - "));
+</script>
