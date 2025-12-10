@@ -1,0 +1,55 @@
+<script>
+  let alunos = ["João", "Maria", "Pedro", "Ana", "Carlos"];
+  let notas = [];
+  let jaCadastrouNota = false;
+  // Cadastra e valida notas
+  function cadastrarNotas() {
+    for (const aluno of alunos) {
+      let alunoNota = [];
+      for (let i = 1; i <= 4; i++) {
+        let nota = parseFloat(
+          prompt(`Informe a ${i}ª nota do aluno ${aluno}: `)
+        );
+        while (isNaN(nota) || nota < 0 || notas == "" || nota > 10) {
+          alert(`Informe uma nota válida!!!`);
+          nota = parseFloat(prompt(`Informe a ${i}ª nota do aluno ${aluno}: `));
+        }
+        alunoNota.push(nota);
+      }
+      jaCadastrouNota = true;
+      notas.push(alunoNota);
+    }
+    return `Notas cadastradas com sucesso!`;
+  }
+  function calcMedia() {
+    let mensagem = "";
+    for (let i = 0; i < alunos.length; i++) {
+      let media =
+        notas[i].reduce((soma, e) => {
+          return soma + e;
+        }, 0) / notas[i].length;
+      mensagem += `Média do(a) aluno(a) ${alunos[i]}: ${media.toFixed(2)}\n`;
+    }
+    return mensagem;
+  }
+  function classifica() {
+    let mensagem = "";
+    for (let i = 0; i < alunos.length; i++) {
+      let classificacao = "";
+      let media =
+        notas[i].reduce((soma, e) => {
+          return soma + e;
+        }, 0) / notas[i].length;
+      if (media >= 9) {
+        classificacao = "Excelente";
+      } else if (media >= 7) {
+        classificacao = "Bom";
+      } else if (media >= 5) {
+        classificacao = "Regular";
+      } else {
+        classificacao = "Insuficiente";
+      }
+      mensagem += `O(A) aluno(a) ${alunos[i]} é classificado como: ${classificacao}.\n`;
+    }
+  }
+</script>
