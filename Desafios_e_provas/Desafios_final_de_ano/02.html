@@ -1,0 +1,202 @@
+<meta charset="UTF-8">
+<script>
+    // Calcula média dos alunos
+    // Dados iniciais
+    let alunos = [{ nome: "João", notas: [] }, { nome: "Maria", notas: [] }, { nome: "Pedro", notas: [] }, { nome: "Ana", notas: [] }, { nome: "Carlos", notas: [] }];
+
+    function jaTemNotasLancadas() {
+        let jaTemNotaLancada = true;
+        for (const aluno of alunos) {
+            if (aluno.notas.length == 0) {
+                return false;
+            }
+        }
+        return true;
+    } // Função para validar se todas as notas já foram lançadas
+
+    function cadastrarNotas() {
+        let quantNotas = prompt(`Você pretende lançar as notas de todos os alunos?(S-Sim, N-Não)`).trim().toUpperCase();
+        while (quantNotas !== "S" && quantNotas !== "N") {
+            alert(`Responda somente sim ou não!`);
+            quantNotas = prompt(`Você pretende lançar as notas de todos os alunos?(S-Sim, N-Não)`).trim().toUpperCase();
+        }
+        if (quantNotas == "S") {
+            for (const aluno of alunos) {
+                for (let i = 1; i <= 4; i++) {
+                    let nota = parseFloat(prompt(`Informe a ${i}ª nota do(a) aluno(a) ${aluno.nome}?`));
+                    while (nota < 0 || nota > 10 || isNaN(nota)) {
+                        alert(`Informe uma nota válida!`);
+                        nota = parseFloat(prompt(`Informe a ${i}ª nota do(a) aluno(a) ${aluno.nome}?`));
+                    }
+                    aluno.notas.push(nota);
+                }
+            }
+        } else {
+            const nomesAlunos = (alunos.map(e => e.nome))
+            let alunoEscolhido = prompt(`Informe qual aluno você pretende lançar as notas: (${nomesAlunos.join(" - ")})`).trim();
+            while (!nomesAlunos.includes(alunoEscolhido)) {
+                alert(`Informe um nome na lista!`);
+                alunoEscolhido = prompt(`Informe qual aluno você pretende lançar as notas: (${nomesAlunos.join(" - ")})`).trim();
+            }
+            const indiceDoAlunoEscolhido = nomesAlunos.indexOf(alunoEscolhido);
+            for (let i = 1; i <= 4; i++) {
+                let nota = parseFloat(prompt(`Informe a ${i}ª  nota do(a) aluno(a) ${alunoEscolhido}: `));
+                while (nota < 0 || nota > 10 || isNaN(nota)) {
+                    alert(`Informe uma nota válida!`);
+                    nota = parseFloat(prompt(`Informe a ${i}ª  nota do(a) aluno(a) ${alunoEscolhido}: `));
+                }
+                alunos[indiceDoAlunoEscolhido].notas.push(nota);
+            }
+        }
+    }
+
+    function calcMedia() {
+        if (jaTemNotasLancadas()) {
+            let quantAluno = prompt(`Você deseja calcular a média de todos os alunos?(S-Sim, N-Não)`).trim().toUpperCase();
+            while (quantAluno !== "S" && quantAluno !== "N") {
+                alert(`Responda somente S ou N!!!`);
+                quantAluno = prompt(`Você deseja calcular a média de todos os alunos?(S-Sim, N-Não)`).trim().toUpperCase();
+            }
+            if (quantAluno == "S") {
+                let mensagem = `As médias dos alunos são:\n`;
+                for (const aluno of alunos) {
+                    const media = aluno.notas.reduce((nota, soma) => soma + nota, 0) / 4
+                    mensagem += `${aluno.nome}: ${media}\n`
+                }
+                alert(mensagem);
+            } else {
+
+                const nomesAlunos = (alunos.map(e => e.nome));
+                let alunoEscolhido = prompt(`De qual aluno deseja calcular a média? ${nomesAlunos.join(" - ")}`);
+                while (!nomesAlunos.includes(alunoEscolhido)) {
+                    alert(`Informe um nome na lista!`);
+                    alunoEscolhido = prompt(`De qual aluno deseja calcular a média? ${nomesAlunos.join(" - ")}`);
+                }
+                const indiceDoAlunoEscolhido = nomesAlunos.indexOf(alunoEscolhido);
+                alert(`A média do(a) aluno(a) ${alunoEscolhido} é ${alunos[indiceDoAlunoEscolhido].notas.reduce((nota, soma) => soma + nota, 0) / 4}.`);
+            }
+        } else {
+            alert(`Lance as notas primeiro para calcular a média!`);
+        }
+    }
+
+    function classificarDesempenho() {
+        if (jaTemNotasLancadas()) {
+            let quantiAlunos = prompt(`Você deseja a classificação de desempenho de todos os alunos? (S-Sim, N-Não)`).trim().toUpperCase();
+            while (quantiAlunos !== "S" && quantiAlunos !== "N") {
+                alert(`Responda somente S ou N!!!`);
+                quantiAlunos = prompt(`Você deseja a classificação de desempenho de todos os alunos? (S-Sim, N-Não)`);
+            }
+            if (quantiAlunos == "S") {
+                let mensagem = "Nome    |Nota|  Classificação\n";
+                for (const aluno of alunos) {
+                    let media = aluno.notas.reduce((nota, soma) => soma + nota, 0) / 4;
+                    mensagem += aluno.nome + " | " + media + " | "
+                    if (media >= 9) {
+                        mensagem += "Excelente";
+                    } else if (media >= 7) {
+                        mensagem += "Bom";
+                    } else if (media >= 5) {
+                        mensagem += "Regular";
+                    } else {
+                        mensagem += "Insuficiente";
+                    }
+                    mensagem += "\n";
+                }
+            } else {
+                const nomesAlunos = (alunos.map(e => e.nome))
+                let alunoEscolhido = prompt(`Informe qual aluno deseja obter a classificação: (${nomesAlunos.join(" - ")})`);
+                while (nomesAlunos.includes(alunoEscolhido)) {
+                    alert(`Escolha entre os alunos na lista!`);
+                    alunoEscolhido = prompt(`Informe qual aluno deseja obter a classificação: (${nomesAlunos.join(" - ")})`);
+                }
+                const indiceDoAlunoEscolhido = nomesAlunos.indexOf(alunoEscolhido);
+                let mensagem = `O(a) aluno(a) ${alunoEscolhido} é classficado como `;
+                let media = alunos[indiceDoAlunoEscolhido].notas.reduce((nota, soma) => soma + nota, 0) / 4;
+                if (media >= 9) {
+                    mensagem += "Excelente";
+                } else if (media >= 7) {
+                    mensagem += "Bom";
+                } else if (media >= 5) {
+                    mensagem += "Regular";
+                } else {
+                    mensagem += "Insuficiente";
+                }
+                alert(mensagem);
+            }
+        } else {
+            alert(`Lance as notas primeiro para depois classificar!`);
+        }
+    }
+
+    function adicionarAluno() {
+        let novoAluno = prompt(`Informe o nome do novo aluno para ser adicionado: `);
+        while (novoAluno == " " || novoAluno == null || novoAluno == "") {
+            alert(`O nome não pode ser vazio!!!`);
+        }
+        alunos.push({nome: novoAluno, notas: []});
+    }
+
+    function removerAluno() {
+        const nomesAlunos = (alunos.map(e => e.nome));
+        let alunoASerRetirado = prompt(`Informe o nome do aluno a ser retirado: (Digite exatamente como está) (${nomesAlunos.join(" - ")}).`);
+        while (!nomesAlunos.includes(alunoASerRetirado)) {
+            alert(`Informe um nome válido!`);
+            alunoASerRetirado = prompt(`Informe o nome do aluno a ser retirado: (Digite exatamente como está) (${nomesAlunos.join(" - ")}).`);
+        }
+        const indiceDoAlunoRemovido = nomesAlunos.indexOf(alunoASerRetirado);
+        alunos.splice(indiceDoAlunoRemovido, 1);
+    }
+
+    function gerarRelatorio() {
+        if (jaTemNotasLancadas()) {
+        let mensagem = "";
+        for ( const aluno of alunos) {
+            mensagem += aluno.nome + ": " + aluno.notas.join(" - ")
+             let media = aluno.notas.reduce((nota, soma) => soma + nota, 0) / 4;
+             mensagem += ` média: ${media}, classificação`;
+              if (media >= 9) {
+                    mensagem += "Excelente";
+                } else if (media >= 7) {
+                    mensagem += "Bom";
+                } else if (media >= 5) {
+                    mensagem += "Regular";
+                } else {
+                    mensagem += "Insuficiente";
+                }
+            mensagem += "\n"
+        }
+        alert(mensagem);   
+        }
+    }
+
+    // Menu
+    while (true) {
+        let opcao = parseInt(prompt(`O que deseja fazer no sistema:\n1-Lançar Notas\n2-Calcular média\n3-Obter a classificação dos alunos\n4-Adicionar Aluno\n5-Remover Aluno\n6-Gerar Relatório\n0-Encerrar Sistema`));
+        switch (opcao) {
+            case 1:
+            cadastrarNotas()
+                break;
+            case 2:
+            calcMedia()    
+                break;
+            case 3: 
+            classificarDesempenho();
+                break;
+            case 4:
+                adicionarAluno();
+                break;
+            case 5:
+                removerAluno();
+                break;
+            case 6:
+                gerarRelatorio();
+                break;
+        }
+        if (opcao == 0) {
+            break;
+        } else if(![1,2,3,4,5,6,7].includes(opcao)){
+            alert(`Informe um dado válido!`);
+        }
+    }
+</script>
